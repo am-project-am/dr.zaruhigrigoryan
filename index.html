@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f4ef">
 <title>Զարուհի Գրիգորյան | Գինեկոլոգ, ուրոգինեկոլոգ</title>
-<meta name="description" content="Զարուհի Գրիգորյան — գինեկոլոգ, ուրոգինեկոլոգ։ Մասնագիտական բժշկական գործունեություն և գրանցում։">
+<meta name="description" content="Զարուհի Գրիգորյան — գինեկոլոգ, ուրոգինեկոլոգ։">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,6 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-
 button { font: inherit; }
 
 .container {
@@ -264,12 +263,9 @@ header {
   transform: translateY(-3px);
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 
-.section {
-  padding: 95px 0;
-}
-
+.section { padding: 95px 0; }
 .section-white { background: var(--white); }
 
 .section-heading {
@@ -330,7 +326,6 @@ header {
 .timeline {
   max-width: 900px;
   margin: auto;
-  position: relative;
 }
 
 .timeline-item {
@@ -429,12 +424,13 @@ header {
   line-height: 1.9;
 }
 
-/* GALLERY */
+/* GALLERY — DESKTOP: 3 COLUMNS */
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: start;
 }
 
 .gallery-item {
@@ -443,19 +439,21 @@ header {
   background: var(--cream2);
   cursor: pointer;
   aspect-ratio: 4 / 5;
+  box-shadow: 0 10px 30px rgba(73,55,47,.07);
 }
 
 .gallery-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   transition: transform .7s ease, filter .5s ease;
 }
 
 .gallery-item:hover img {
-  transform: scale(1.055);
-  filter: brightness(.88);
+  transform: scale(1.045);
+  filter: brightness(.9);
 }
 
 .gallery-item::after {
@@ -516,7 +514,6 @@ header {
 }
 
 .contact-section .section-label { color: #d0b89e; }
-
 .contact-section .section-heading h2 { color: var(--white); }
 
 .contact-grid {
@@ -605,18 +602,17 @@ footer span { color: #d0b89e; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 850px) {
-  .nav-links { gap: 12px; }
-  .nav-links a { font-size: 10px; }
-  .hero-grid { gap: 38px; }
-  .hero-photo { height: 480px; }
-}
+/* MOBILE: PHOTOS ONE BELOW ANOTHER */
 
 @media (max-width: 650px) {
   .nav { min-height: 70px; }
   .logo { font-size: 19px; }
-  .menu-toggle { display: block; }
+  .menu-toggle {
+    display: block;
+  }
+
   .nav-right { gap: 12px; }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -630,25 +626,76 @@ footer span { color: #d0b89e; }
     align-items: flex-start;
     gap: 20px;
   }
+
   .nav-links.open { display: flex; }
   .nav-links a { font-size: 13px; }
+
   .hero { padding: 45px 0 65px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 42px; }
-  .hero-photo-wrap { width: 92%; margin: auto; }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .hero-photo-wrap {
+    width: 92%;
+    margin: auto;
+  }
+
   .hero-photo { height: 440px; }
+
   .hero-text { text-align: center; }
   .eyebrow { justify-content: center; }
   .hero-buttons { justify-content: center; }
   .hero-position { font-size: 12px; }
+
   .section { padding: 70px 0; }
   .about-card { padding: 30px 22px; }
-  .timeline-item { grid-template-columns: 1fr; gap: 9px; padding: 23px 0; }
-  .education-grid, .courses { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .gallery-item { aspect-ratio: 3 / 4; }
-  .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 23px 0;
+  }
+
+  .education-grid,
+  .courses {
+    grid-template-columns: 1fr;
+  }
+
+  /* Երեք նկարները հեռախոսով՝ մեկ սյունակով */
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-item img {
+    object-fit: cover;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
   .contact-card { padding: 24px; }
   .section-heading { margin-bottom: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
@@ -681,49 +728,30 @@ footer span { color: #d0b89e; }
 
 <main>
 
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="container hero-grid">
-
     <div class="hero-photo-wrap">
-      <img
-        class="hero-photo"
+      <img class="hero-photo"
         src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353941.jpg?v=1798191193"
-        alt="Զարուհի Գրիգորյան"
-      >
+        alt="Զարուհի Գրիգորյան">
     </div>
 
     <div class="hero-text">
       <div class="eyebrow" data-i18n="eyebrow">Բժշկական մասնագետ</div>
-
       <h1 data-i18n="name">Զարուհի Գրիգորյան</h1>
-
-      <p class="hero-subtitle" data-i18n="specialty">
-        Գինեկոլոգ, ուրոգինեկոլոգ
-      </p>
-
-      <div class="hero-position" data-i18n="position">
-        Ուրոգինեկոլոգիական ծառայության պատասխանատու
-      </div>
+      <p class="hero-subtitle" data-i18n="specialty">Գինեկոլոգ, ուրոգինեկոլոգ</p>
+      <div class="hero-position" data-i18n="position">Ուրոգինեկոլոգիական ծառայության պատասխանատու</div>
 
       <div class="hero-buttons">
         <a class="btn btn-primary"
-           href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
-           target="_blank" rel="noopener"
-           data-i18n="book">
-          Գրանցվել ընդունելության
-        </a>
-
-        <a class="btn btn-outline" href="#about" data-i18n="more">
-          Իմանալ ավելին
-        </a>
+          href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
+          target="_blank" rel="noopener" data-i18n="book">Գրանցվել ընդունելության</a>
+        <a class="btn btn-outline" href="#about" data-i18n="more">Իմանալ ավելին</a>
       </div>
     </div>
-
   </div>
 </section>
 
-<!-- ABOUT -->
 <section class="section section-white" id="about">
   <div class="container">
     <div class="section-heading reveal">
@@ -745,7 +773,6 @@ footer span { color: #d0b89e; }
   </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section class="section" id="experience">
   <div class="container">
     <div class="section-heading reveal">
@@ -755,7 +782,6 @@ footer span { color: #d0b89e; }
     </div>
 
     <div class="timeline">
-
       <div class="timeline-item reveal">
         <div class="timeline-date">02.2023 – <span data-i18n="present">մինչ այսօր</span></div>
         <div class="timeline-content">
@@ -787,12 +813,10 @@ footer span { color: #d0b89e; }
           <p data-i18n="work4role">Մանկաբարձ-գինեկոլոգի օգնական</p>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
 <section class="section section-white" id="education">
   <div class="container">
     <div class="section-heading reveal">
@@ -802,7 +826,6 @@ footer span { color: #d0b89e; }
     </div>
 
     <div class="education-grid">
-
       <div class="info-card reveal">
         <div class="year">2010–2014</div>
         <h3 data-i18n="edu1">
@@ -818,12 +841,10 @@ footer span { color: #d0b89e; }
           ընդհանուր բժշկության ամբիոն, բժիշկ
         </h3>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- COURSES -->
 <section class="section" id="courses">
   <div class="container">
     <div class="section-heading reveal">
@@ -833,22 +854,15 @@ footer span { color: #d0b89e; }
     </div>
 
     <div class="courses">
-
       <div class="course-card reveal">
         <div class="course-year">2015</div>
-        <p data-i18n="course1">
-          Լապարոսկոպիկ վիրաբուժության հիմնական կուրսը,
-          Կլերմոն-Ֆերան, Ֆրանսիա
-        </p>
+        <p data-i18n="course1">Լապարոսկոպիկ վիրաբուժության հիմնական կուրսը, Կլերմոն-Ֆերան, Ֆրանսիա</p>
       </div>
 
       <div class="course-card reveal">
         <div class="course-year">2018</div>
-        <p data-i18n="course2">
-          Էնդո Դուբայ 2018, Դուբայ, ԱՄԷ
-        </p>
+        <p data-i18n="course2">Էնդո Դուբայ 2018, Դուբայ, ԱՄԷ</p>
       </div>
-
     </div>
   </div>
 </section>
@@ -865,28 +879,32 @@ footer span { color: #d0b89e; }
     <div class="gallery-grid">
 
       <div class="gallery-item reveal" onclick="openLightbox(this)">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353964.jpg?v=1798191555"
-             alt="Զարուհի Գրիգորյան — լուսանկար 1" loading="lazy">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353964.jpg?v=1798191555"
+          alt="Զարուհի Գրիգորյան — լուսանկար 1"
+          loading="lazy">
       </div>
 
       <div class="gallery-item reveal" onclick="openLightbox(this)">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353963.jpg?v=1798191548"
-             alt="Զարուհի Գրիգորյան — լուսանկար 2" loading="lazy">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353963.jpg?v=1798191548"
+          alt="Զարուհի Գրիգորյան — լուսանկար 2"
+          loading="lazy">
       </div>
 
       <div class="gallery-item reveal" onclick="openLightbox(this)">
-        <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353965.jpg?v=1798191559"
-             alt="Զարուհի Գրիգորյան — լուսանկար 3" loading="lazy">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353965.jpg?v=1798191559"
+          alt="Զարուհի Գրիգորյան — լուսանկար 3"
+          loading="lazy">
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section class="contact-section" id="contact">
   <div class="container">
-
     <div class="section-heading reveal">
       <span class="section-label" data-i18n="contactLabel">Կապ և գրանցում</span>
       <h2 data-i18n="contactTitle">Կապ հաստատել</h2>
@@ -894,7 +912,6 @@ footer span { color: #d0b89e; }
     </div>
 
     <div class="contact-grid">
-
       <div class="contact-card reveal">
         <div class="contact-icon">✆</div>
         <h3 data-i18n="phoneLabel">Հեռախոսահամար</h3>
@@ -913,16 +930,12 @@ footer span { color: #d0b89e; }
         <h3 data-i18n="bookingLabel">Առցանց գրանցում</h3>
         <p data-i18n="bookingText">Գրանցվեք ընդունելության համար առցանց</p>
       </div>
-
     </div>
 
     <a class="contact-button"
        href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
        target="_blank" rel="noopener"
-       data-i18n="bookNow">
-      ԳՐԱՆՑՎԵԼ ԸՆԴՈՒՆԵԼՈՒԹՅԱՆ
-    </a>
-
+       data-i18n="bookNow">ԳՐԱՆՑՎԵԼ ԸՆԴՈՒՆԵԼՈՒԹՅԱՆ</a>
   </div>
 </section>
 
@@ -930,13 +943,14 @@ footer span { color: #d0b89e; }
 
 <footer>
   <div class="container">
-    <span>ZARUHI GRIGORYAN</span> · <span data-i18n="footerText">Բժշկի պաշտոնական կայք</span> · © <span id="year"></span>
+    <span>ZARUHI GRIGORYAN</span> ·
+    <span data-i18n="footerText">Բժշկի պաշտոնական կայք</span> ·
+    © <span id="year"></span>
   </div>
 </footer>
 
-<!-- IMAGE LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" aria-label="Close" onclick="closeLightbox()">×</button>
+  <button class="lightbox-close" aria-label="Close">×</button>
   <img id="lightboxImage" src="" alt="Gallery image">
 </div>
 
@@ -1084,6 +1098,7 @@ function setLanguage(lang) {
   const dictionary = translations[lang] || translations.hy;
 
   document.documentElement.lang = lang;
+
   document.title = lang === "hy"
     ? "Զարուհի Գրիգորյան | Գինեկոլոգ, ուրոգինեկոլոգ"
     : lang === "ru"
@@ -1097,15 +1112,19 @@ function setLanguage(lang) {
     }
   });
 
-  localStorage.setItem("zaruhigrigoryan-language", lang);
+  try {
+    localStorage.setItem("zaruhigrigoryan-language", lang);
+  } catch (error) {}
 }
 
 languageSelect.addEventListener("change", function() {
   setLanguage(this.value);
 });
 
-const savedLanguage =
-  localStorage.getItem("zaruhigrigoryan-language") || "hy";
+let savedLanguage = "hy";
+try {
+  savedLanguage = localStorage.getItem("zaruhigrigoryan-language") || "hy";
+} catch (error) {}
 
 languageSelect.value = savedLanguage;
 setLanguage(savedLanguage);
@@ -1140,6 +1159,12 @@ function closeLightbox() {
   document.body.style.overflow = "";
 }
 
+document.getElementById("lightbox").addEventListener("click", event => {
+  if (event.target.id === "lightbox") closeLightbox();
+});
+
+document.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeLightbox();
 });
@@ -1158,7 +1183,6 @@ document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
 });
 
-// Current year
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
