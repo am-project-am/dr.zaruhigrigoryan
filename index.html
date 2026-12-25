@@ -1,0 +1,1141 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1e9">
+<title>Զարուհի Գրիգորյան | Գինեկոլոգ, ուրոգինեկոլոգ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f7f1e9;
+  --cream2: #eee5d9;
+  --white: #fffdf9;
+  --brown: #49382f;
+  --muted: #827367;
+  --gold: #b49a78;
+  --line: #e6dbce;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Noto Sans Armenian', 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { font: inherit; }
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 20;
+  padding: 25px 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 12px;
+  color: var(--brown);
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.right-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.language {
+  border: 1px solid var(--line);
+  background: rgba(255,253,249,.7);
+  color: var(--brown);
+  padding: 9px 12px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.language.active {
+  background: var(--brown);
+  color: white;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  padding: 125px 0 75px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 20%, #fffaf3 0, transparent 40%),
+    linear-gradient(120deg, #f8f2ea, #eee3d6);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(180,154,120,.25);
+  border-radius: 50%;
+  right: -180px;
+  top: 100px;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.hero-text {
+  animation: appear 1s ease both;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', 'Noto Sans Armenian', serif;
+  font-size: clamp(38px, 5vw, 66px);
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero-subtitle {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.hero-position {
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 25px;
+  border-radius: 3px;
+  font-size: 12px;
+  transition: .35s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--brown);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: var(--brown);
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: white;
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+  position: relative;
+  max-width: 470px;
+  width: 100%;
+  margin-left: auto;
+  animation: imageAppear 1.2s ease both;
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  inset: -17px 17px 17px -17px;
+  border: 1px solid var(--gold);
+  z-index: 0;
+}
+
+.hero-image img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 530px;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 20px 55px rgba(73,56,47,.12);
+}
+
+.image-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: -35px;
+  background: var(--white);
+  padding: 18px 25px;
+  box-shadow: 0 10px 30px rgba(73,56,47,.08);
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+}
+
+/* GENERAL SECTIONS */
+
+section { padding: 100px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading .eyebrow { margin-bottom: 15px; }
+
+.section-heading h2 {
+  font-family: 'Playfair Display', 'Noto Sans Armenian', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 400;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.9;
+}
+
+.about {
+  background: var(--white);
+}
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content p {
+  font-size: 15px;
+  line-height: 2.2;
+  color: var(--muted);
+}
+
+/* SPECIALTY */
+
+.specialty {
+  background: var(--cream);
+}
+
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.specialty-card {
+  background: var(--white);
+  padding: 42px 35px;
+  border: 1px solid var(--line);
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.specialty-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 40px rgba(73,56,47,.08);
+}
+
+.specialty-icon {
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.specialty-card h3 {
+  font-family: 'Playfair Display', 'Noto Sans Armenian', serif;
+  font-size: 23px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.specialty-card p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* EXPERIENCE */
+
+.experience {
+  background: var(--white);
+}
+
+.timeline {
+  max-width: 800px;
+  margin: auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 38px 40px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  width: 13px;
+  height: 13px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.timeline-date {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+}
+
+.timeline-item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timeline-item p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* EDUCATION */
+
+.education {
+  background: var(--cream);
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.education-card {
+  padding: 35px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.education-card .year {
+  color: var(--gold);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.education-card h3 {
+  font-family: 'Playfair Display', 'Noto Sans Armenian', serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* CERTIFICATES */
+
+.courses {
+  background: var(--white);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.course-card {
+  padding: 35px;
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+}
+
+.course-card h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.course-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #eee5d9;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.contact-info h2 {
+  font-family: 'Playfair Display', 'Noto Sans Armenian', serif;
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.contact-info > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+.contact-detail {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(73,56,47,.15);
+  font-size: 14px;
+}
+
+.contact-detail span {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.contact-detail a:hover { color: var(--gold); }
+
+.contact-box {
+  background: var(--white);
+  padding: 45px;
+  text-align: center;
+}
+
+.contact-box h3 {
+  font-family: 'Playfair Display', 'Noto Sans Armenian', serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+  background: #49382f;
+  color: #f7f1e9;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+footer p {
+  font-size: 11px;
+  color: #d2c4b5;
+  line-height: 2;
+}
+
+.footer-social {
+  margin: 15px 0;
+}
+
+.footer-social a {
+  color: #d9b994;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.footer-social a:hover { color: white; }
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imageAppear {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  .nav-links { display: none; }
+  .hero-content { gap: 35px; }
+  .hero-image img { height: 440px; }
+}
+
+@media(max-width: 650px) {
+  header { padding: 18px 0; }
+  .logo { font-size: 20px; }
+  .right-nav { gap: 5px; }
+  .language { padding: 7px 9px; font-size: 10px; }
+  .hero { padding: 110px 0 65px; min-height: auto; }
+  .hero-content { grid-template-columns: 1fr; gap: 45px; }
+  .hero-text { text-align: center; }
+  .hero h1 { font-size: 42px; }
+  .hero-buttons { justify-content: center; }
+  .hero-image { max-width: 380px; margin: auto; }
+  .hero-image img { height: 430px; }
+  .image-caption { left: -5px; }
+  section { padding: 70px 0; }
+  .specialty-grid,
+  .education-grid,
+  .course-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .specialty-card { padding: 30px 25px; }
+  .contact-box { padding: 35px 20px; }
+  .contact-info h2 { font-size: 33px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">ZARUHI <span>G.</span></a>
+
+    <nav class="nav-links">
+      <a href="#about" data-i18n="navAbout">Իմ մասին</a>
+      <a href="#experience" data-i18n="navExperience">Գործունեություն</a>
+      <a href="#education" data-i18n="navEducation">Կրթություն</a>
+      <a href="#courses" data-i18n="navCourses">Դասընթացներ</a>
+      <a href="#contact" data-i18n="navContact">Կապ</a>
+    </nav>
+
+    <div class="right-nav">
+      <button class="language active" data-lang="hy">ՀԱՅ</button>
+      <button class="language" data-lang="ru">РУС</button>
+      <button class="language" data-lang="en">ENG</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div class="hero-text">
+      <div class="eyebrow" data-i18n="eyebrow">Բժշկական մասնագիտական պրոֆիլ</div>
+
+      <h1 data-i18n="name">
+        Զարուհի <span>Գրիգորյան</span>
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="specialty">
+        Գինեկոլոգ, ուրոգինեկոլոգ
+      </p>
+
+      <p class="hero-position" data-i18n="position">
+        Ուրոգինեկոլոգիական ծառայության պատասխանատու
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
+           target="_blank" rel="noopener" class="btn btn-primary" data-i18n="booking">
+          Ամրագրել այց
+        </a>
+
+        <a href="#about" class="btn btn-outline" data-i18n="more">
+          Իմանալ ավելին
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353941.jpg?v=1798191193"
+        alt="Բժիշկ Զարուհի Գրիգորյան"
+      >
+      <div class="image-caption" data-i18n="caption">
+        Մասնագիտական հոգատարություն
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="container reveal">
+    <div class="section-heading">
+      <div class="eyebrow" data-i18n="aboutEyebrow">ԻՄ ՄԱՍԻՆ</div>
+      <h2 data-i18n="aboutTitle">Զարուհի Գրիգորյան</h2>
+      <p data-i18n="aboutSubtitle">Մասնագիտական փորձ և հոգատար մոտեցում</p>
+    </div>
+
+    <div class="about-content">
+      <p data-i18n="aboutText">
+        Զարուհի Գրիգորյանը գինեկոլոգ և ուրոգինեկոլոգ է։
+        Նա զբաղեցնում է «Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»-ի
+        ուրոգինեկոլոգիական ծառայության պատասխանատուի պաշտոնը
+        և աշխատում է նաև «Ուիգմոր Քլինիք»-ում։
+        Նրա մասնագիտական գործունեությունը ներառում է
+        բազմամյա աշխատանք բժշկական կենտրոններում և
+        շարունակական մասնագիտական զարգացում։
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTY -->
+
+<section class="specialty">
+  <div class="container reveal">
+    <div class="section-heading">
+      <div class="eyebrow" data-i18n="specialtyEyebrow">ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ</div>
+      <h2 data-i18n="specialtyTitle">Մասնագիտական ուղղություններ</h2>
+    </div>
+
+    <div class="specialty-grid">
+
+      <div class="specialty-card">
+        <div class="specialty-icon">✧</div>
+        <h3 data-i18n="gynecology">Գինեկոլոգիա</h3>
+        <p data-i18n="gynecologyText">
+          Կանանց առողջության պահպանման և գինեկոլոգիական
+          մասնագիտական խնամքի ուղղություն։
+        </p>
+      </div>
+
+      <div class="specialty-card">
+        <div class="specialty-icon">✧</div>
+        <h3 data-i18n="uro">Ուրոգինեկոլոգիա</h3>
+        <p data-i18n="uroText">
+          Կանանց միզասեռական համակարգի և կոնքի հատակի
+          առողջությանն առնչվող մասնագիտական ուղղություն։
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience" id="experience">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="eyebrow" data-i18n="expEyebrow">ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ</div>
+      <h2 data-i18n="expTitle">Գործունեություն</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">02.2023 — <span data-i18n="present">Մինչ այսօր</span></div>
+        <h3 data-i18n="job1">«Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»</h3>
+        <p data-i18n="job1desc">Ուրոգինեկոլոգիական ծառայության պատասխանատու, ուրոգինեկոլոգ</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">02.2023 — <span data-i18n="present">Մինչ այսօր</span></div>
+        <h3 data-i18n="job2">«Ուիգմոր Քլինիք»</h3>
+        <p data-i18n="job2desc">Գինեկոլոգ</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">01.10.2014 — 31.12.2022</div>
+        <h3 data-i18n="job3">Հայ-ամերիկյան առողջության կենտրոն</h3>
+        <p data-i18n="job3desc">Մանկաբարձ-գինեկոլոգ</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">01.07.2003 — 01.07.2004</div>
+        <h3 data-i18n="job4">«Արմենիա» Հանրապետական բժշկական կենտրոն</h3>
+        <p data-i18n="job4desc">Մանկաբարձ-գինեկոլոգի օգնական</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section class="education" id="education">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="eyebrow" data-i18n="eduEyebrow">ՄԱՍՆԱԳԻՏԱԿԱՆ ԿՐԹՈՒԹՅՈՒՆ</div>
+      <h2 data-i18n="eduTitle">Կրթություն</h2>
+    </div>
+
+    <div class="education-grid">
+
+      <div class="education-card">
+        <div class="year">2010 — 2014</div>
+        <h3 data-i18n="edu1">Մանկաբարձություն և գինեկոլոգիա</h3>
+        <p data-i18n="edu1desc">
+          Մոր և մանկան առողջության պահպանման
+          գիտահետազոտական կենտրոն,
+          օրդինատուրա՝ մանկաբարձության և գինեկոլոգիայի ամբիոնում։
+        </p>
+      </div>
+
+      <div class="education-card">
+        <div class="year">2004 — 2010</div>
+        <h3 data-i18n="edu2">Բժշկական կրթություն</h3>
+        <p data-i18n="edu2desc">
+          Երևանի պետական բժշկական համալսարան,
+          ընդհանուր բժշկության ամբիոն, բժիշկ։
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+
+<section class="courses" id="courses">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <div class="eyebrow" data-i18n="courseEyebrow">ՇԱՐՈՒՆԱԿԱԿԱՆ ԶԱՐԳԱՑՈՒՄ</div>
+      <h2 data-i18n="courseTitle">Դասընթացներ և վկայականներ</h2>
+    </div>
+
+    <div class="course-grid">
+
+      <div class="course-card">
+        <h3 data-i18n="course1">Լապարոսկոպիկ վիրաբուժության հիմնական կուրս</h3>
+        <p data-i18n="course1desc">
+          2015 թ. · Կլերմոն-Ֆերան, Ֆրանսիա
+        </p>
+      </div>
+
+      <div class="course-card">
+        <h3>ENDO Dubai 2018</h3>
+        <p data-i18n="course2desc">
+          2018 թ. · Դուբայ, Արաբական Միացյալ Էմիրություններ
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container contact-grid reveal">
+
+    <div class="contact-info">
+      <div class="eyebrow" data-i18n="contactEyebrow">ԿԱՊ</div>
+      <h2 data-i18n="contactTitle">Կապ հաստատել</h2>
+
+      <p data-i18n="contactText">
+        Գրանցվելու կամ լրացուցիչ տեղեկություն ստանալու համար
+        կարող եք կապ հաստատել ստորև նշված միջոցներով։
+      </p>
+
+      <div class="contact-detail">
+        <span data-i18n="phoneLabel">ՀԵՌԱԽՈՍ</span>
+        <a href="tel:+37412345678">+374 12 345 678</a>
+      </div>
+
+      <div class="contact-detail">
+        <span>INSTAGRAM</span>
+        <a href="https://www.instagram.com/dr.zaruhi_grigoryan/"
+           target="_blank" rel="noopener">@dr.zaruhi_grigoryan</a>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <h3 data-i18n="appointmentTitle">Գրանցվել այցի</h3>
+      <p data-i18n="appointmentText">
+        Ընտրեք առցանց գրանցումը և ամրագրեք Ձեր այցը։
+      </p>
+
+      <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
+         target="_blank" rel="noopener" class="btn btn-primary" data-i18n="booking">
+        Ամրագրել այց
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">ZARUHI GRIGORYAN</div>
+
+    <p data-i18n="footerSpecialty">Գինեկոլոգ · Ուրոգինեկոլոգ</p>
+
+    <div class="footer-social">
+      <a href="https://www.instagram.com/dr.zaruhi_grigoryan/"
+         target="_blank" rel="noopener">INSTAGRAM · @dr.zaruhi_grigoryan</a>
+    </div>
+
+    <p>© <span id="year"></span> Zaruhi Grigoryan. <span data-i18n="rights">Բոլոր իրավունքները պաշտպանված են։</span></p>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  hy: {
+    navAbout:"Իմ մասին",
+    navExperience:"Գործունեություն",
+    navEducation:"Կրթություն",
+    navCourses:"Դասընթացներ",
+    navContact:"Կապ",
+    eyebrow:"Բժշկական մասնագիտական պրոֆիլ",
+    name:'Զարուհի <span>Գրիգորյան</span>',
+    specialty:"Գինեկոլոգ, ուրոգինեկոլոգ",
+    position:"Ուրոգինեկոլոգիական ծառայության պատասխանատու",
+    booking:"Ամրագրել այց",
+    more:"Իմանալ ավելին",
+    caption:"Մասնագիտական հոգատարություն",
+    aboutEyebrow:"ԻՄ ՄԱՍԻՆ",
+    aboutTitle:"Զարուհի Գրիգորյան",
+    aboutSubtitle:"Մասնագիտական փորձ և հոգատար մոտեցում",
+    aboutText:"Զարուհի Գրիգորյանը գինեկոլոգ և ուրոգինեկոլոգ է։ Նա զբաղեցնում է «Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»-ի ուրոգինեկոլոգիական ծառայության պատասխանատուի պաշտոնը և աշխատում է նաև «Ուիգմոր Քլինիք»-ում։ Նրա մասնագիտական գործունեությունը ներառում է բազմամյա աշխատանք բժշկական կենտրոններում և շարունակական մասնագիտական զարգացում։",
+    specialtyEyebrow:"ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ",
+    specialtyTitle:"Մասնագիտական ուղղություններ",
+    gynecology:"Գինեկոլոգիա",
+    gynecologyText:"Կանանց առողջության պահպանման և գինեկոլոգիական մասնագիտական խնամքի ուղղություն։",
+    uro:"Ուրոգինեկոլոգիա",
+    uroText:"Կանանց միզասեռական համակարգի և կոնքի հատակի առողջությանն առնչվող մասնագիտական ուղղություն։",
+    expEyebrow:"ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ",
+    expTitle:"Գործունեություն",
+    present:"Մինչ այսօր",
+    job1:"«Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»",
+    job1desc:"Ուրոգինեկոլոգիական ծառայության պատասխանատու, ուրոգինեկոլոգ",
+    job2:"«Ուիգմոր Քլինիք»",
+    job2desc:"Գինեկոլոգ",
+    job3:"Հայ-ամերիկյան առողջության կենտրոն",
+    job3desc:"Մանկաբարձ-գինեկոլոգ",
+    job4:"«Արմենիա» Հանրապետական բժշկական կենտրոն",
+    job4desc:"Մանկաբարձ-գինեկոլոգի օգնական",
+    eduEyebrow:"ՄԱՍՆԱԳԻՏԱԿԱՆ ԿՐԹՈՒԹՅՈՒՆ",
+    eduTitle:"Կրթություն",
+    edu1:"Մանկաբարձություն և գինեկոլոգիա",
+    edu1desc:"Մոր և մանկան առողջության պահպանման գիտահետազոտական կենտրոն, օրդինատուրա՝ մանկաբարձության և գինեկոլոգիայի ամբիոնում։",
+    edu2:"Բժշկական կրթություն",
+    edu2desc:"Երևանի պետական բժշկական համալսարան, ընդհանուր բժշկության ամբիոն, բժիշկ։",
+    courseEyebrow:"ՇԱՐՈՒՆԱԿԱԿԱՆ ԶԱՐԳԱՑՈՒՄ",
+    courseTitle:"Դասընթացներ և վկայականներ",
+    course1:"Լապարոսկոպիկ վիրաբուժության հիմնական կուրս",
+    course1desc:"2015 թ. · Կլերմոն-Ֆերան, Ֆրանսիա",
+    course2desc:"2018 թ. · Դուբայ, Արաբական Միացյալ Էմիրություններ",
+    contactEyebrow:"ԿԱՊ",
+    contactTitle:"Կապ հաստատել",
+    contactText:"Գրանցվելու կամ լրացուցիչ տեղեկություն ստանալու համար կարող եք կապ հաստատել ստորև նշված միջոցներով։",
+    phoneLabel:"ՀԵՌԱԽՈՍ",
+    appointmentTitle:"Գրանցվել այցի",
+    appointmentText:"Ընտրեք առցանց գրանցումը և ամրագրեք Ձեր այցը։",
+    footerSpecialty:"Գինեկոլոգ · Ուրոգինեկոլոգ",
+    rights:"Բոլոր իրավունքները պաշտպանված են։"
+  },
+
+  ru: {
+    navAbout:"Обо мне",
+    navExperience:"Опыт работы",
+    navEducation:"Образование",
+    navCourses:"Курсы",
+    navContact:"Контакты",
+    eyebrow:"Профессиональный медицинский профиль",
+    name:'Заруи <span>Григорян</span>',
+    specialty:"Гинеколог, урогинеколог",
+    position:"Руководитель службы урогинекологии",
+    booking:"Записаться на приём",
+    more:"Подробнее",
+    caption:"Профессиональная забота",
+    aboutEyebrow:"ОБО МНЕ",
+    aboutTitle:"Заруи Григорян",
+    aboutSubtitle:"Профессиональный опыт и внимательный подход",
+    aboutText:"Заруи Григорян — гинеколог и урогинеколог. Она является руководителем службы урогинекологии в «Wigmore Women’s and Children’s Hospital», а также работает гинекологом в «Wigmore Clinic». Её профессиональный путь включает многолетний опыт работы в медицинских учреждениях и постоянное профессиональное развитие.",
+    specialtyEyebrow:"СПЕЦИАЛИЗАЦИЯ",
+    specialtyTitle:"Профессиональные направления",
+    gynecology:"Гинекология",
+    gynecologyText:"Профессиональное направление, связанное с женским здоровьем и гинекологической помощью.",
+    uro:"Урогинекология",
+    uroText:"Профессиональное направление, связанное со здоровьем мочеполовой системы женщин и тазового дна.",
+    expEyebrow:"ПРОФЕССИОНАЛЬНЫЙ ПУТЬ",
+    expTitle:"Опыт работы",
+    present:"По настоящее время",
+    job1:"Wigmore Women’s and Children’s Hospital",
+    job1desc:"Руководитель службы урогинекологии, урогинеколог",
+    job2:"Wigmore Clinic",
+    job2desc:"Гинеколог",
+    job3:"Армяно-Американский центр здоровья",
+    job3desc:"Акушер-гинеколог",
+    job4:"Республиканский медицинский центр «Армения»",
+    job4desc:"Ассистент акушера-гинеколога",
+    eduEyebrow:"ПРОФЕССИОНАЛЬНОЕ ОБРАЗОВАНИЕ",
+    eduTitle:"Образование",
+    edu1:"Акушерство и гинекология",
+    edu1desc:"Научно-исследовательский центр охраны здоровья матери и ребёнка. Ординатура на кафедре акушерства и гинекологии.",
+    edu2:"Медицинское образование",
+    edu2desc:"Ереванский государственный медицинский университет, факультет общей медицины, врач.",
+    courseEyebrow:"ПРОФЕССИОНАЛЬНОЕ РАЗВИТИЕ",
+    courseTitle:"Курсы и сертификаты",
+    course1:"Базовый курс лапароскопической хирургии",
+    course1desc:"2015 г. · Клермон-Ферран, Франция",
+    course2desc:"2018 г. · Дубай, Объединённые Арабские Эмираты",
+    contactEyebrow:"КОНТАКТЫ",
+    contactTitle:"Связаться",
+    contactText:"Для записи на приём или получения дополнительной информации воспользуйтесь указанными ниже контактами.",
+    phoneLabel:"ТЕЛЕФОН",
+    appointmentTitle:"Запись на приём",
+    appointmentText:"Перейдите к онлайн-записи, чтобы забронировать время визита.",
+    footerSpecialty:"Гинеколог · Урогинеколог",
+    rights:"Все права защищены."
+  },
+
+  en: {
+    navAbout:"About",
+    navExperience:"Experience",
+    navEducation:"Education",
+    navCourses:"Courses",
+    navContact:"Contact",
+    eyebrow:"Professional Medical Profile",
+    name:'Zaruhi <span>Grigoryan</span>',
+    specialty:"Gynecologist, Urogynecologist",
+    position:"Head of Urogynecology Service",
+    booking:"Book an Appointment",
+    more:"Discover More",
+    caption:"Professional Care",
+    aboutEyebrow:"ABOUT",
+    aboutTitle:"Zaruhi Grigoryan",
+    aboutSubtitle:"Professional Experience and Dedicated Care",
+    aboutText:"Zaruhi Grigoryan is a gynecologist and urogynecologist. She serves as Head of the Urogynecology Service at Wigmore Women’s and Children’s Hospital and also works as a gynecologist at Wigmore Clinic. Her professional background includes years of experience in medical institutions and continuous professional development.",
+    specialtyEyebrow:"SPECIALIZATION",
+    specialtyTitle:"Professional Fields",
+    gynecology:"Gynecology",
+    gynecologyText:"A medical specialty focused on women's health and gynecological care.",
+    uro:"Urogynecology",
+    uroText:"A medical specialty focused on women's pelvic floor and urinary health.",
+    expEyebrow:"PROFESSIONAL JOURNEY",
+    expTitle:"Professional Experience",
+    present:"Present",
+    job1:"Wigmore Women’s and Children’s Hospital",
+    job1desc:"Head of Urogynecology Service, Urogynecologist",
+    job2:"Wigmore Clinic",
+    job2desc:"Gynecologist",
+    job3:"Armenian-American Health Center",
+    job3desc:"Obstetrician-Gynecologist",
+    job4:"Armenia Republican Medical Center",
+    job4desc:"Assistant to an Obstetrician-Gynecologist",
+    eduEyebrow:"PROFESSIONAL EDUCATION",
+    eduTitle:"Education",
+    edu1:"Obstetrics and Gynecology",
+    edu1desc:"Research Center for Maternal and Child Health Protection. Residency in the Department of Obstetrics and Gynecology.",
+    edu2:"Medical Education",
+    edu2desc:"Yerevan State Medical University, Department of General Medicine, Medical Doctor.",
+    courseEyebrow:"CONTINUOUS DEVELOPMENT",
+    courseTitle:"Courses and Certificates",
+    course1:"Basic Course in Laparoscopic Surgery",
+    course1desc:"2015 · Clermont-Ferrand, France",
+    course2desc:"2018 · Dubai, United Arab Emirates",
+    contactEyebrow:"CONTACT",
+    contactTitle:"Get in Touch",
+    contactText:"For appointments or additional information, please use the contact details below.",
+    phoneLabel:"PHONE",
+    appointmentTitle:"Book an Appointment",
+    appointmentText:"Use the online booking service to schedule your visit.",
+    footerSpecialty:"Gynecologist · Urogynecologist",
+    rights:"All rights reserved."
+  }
+};
+
+function changeLanguage(lang) {
+  const data = translations[lang];
+  if (!data) return;
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (data[key] !== undefined) {
+      element.innerHTML = data[key];
+    }
+  });
+
+  document.querySelectorAll(".language").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+
+  // Update online booking language
+  const bookingUrl = lang === "hy"
+    ? "https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
+    : "https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg";
+
+  document.querySelectorAll('a[href*="booking.wigmore.am"]').forEach(a => {
+    a.href = bookingUrl;
+  });
+}
+
+document.querySelectorAll(".language").forEach(button => {
+  button.addEventListener("click", () => {
+    changeLanguage(button.dataset.lang);
+  });
+});
+
+// Reveal animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
