@@ -4,703 +4,612 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f1e9">
-<title>Զարուհի Գրիգորյան | Գինեկոլոգ, ուրոգինեկոլոգ</title>
+<title>AM PROJECT | Digital Creation Studio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream:#f7f1e9;
-  --cream2:#eee5d9;
-  --white:#fffdf9;
-  --brown:#49382f;
-  --muted:#827367;
-  --gold:#b49a78;
-  --line:#e6dbce;
+  --cream:#faf7f0;
+  --cream2:#f2ecdf;
+  --navy:#142b49;
+  --navy2:#203c5d;
+  --gold:#b49b78;
+  --white:#ffffff;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
-html {scroll-behavior:smooth;}
+html{scroll-behavior:smooth}
 
-body {
+body{
   background:var(--cream);
-  color:var(--brown);
+  color:var(--navy);
   font-family:'Noto Sans Armenian','Manrope',sans-serif;
   overflow-x:hidden;
 }
 
-a {text-decoration:none;color:inherit;}
-button {font:inherit;}
+a{text-decoration:none;color:inherit}
 
-.container {
-  width:min(1160px,90%);
+.container{
+  width:88%;
+  max-width:1280px;
   margin:auto;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
-header {
-  position:absolute;
+header{
   width:100%;
+  padding:22px 0;
+  background:rgba(250,247,240,.94);
+  position:fixed;
   top:0;
-  z-index:20;
-  padding:25px 0;
+  z-index:100;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid rgba(20,43,73,.08);
 }
 
-.navbar {
+.nav{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:20px;
 }
 
-.logo {
+.logo{
   font-family:'Playfair Display',serif;
-  font-size:25px;
+  font-size:27px;
+  font-weight:700;
   letter-spacing:2px;
   white-space:nowrap;
 }
 
-.logo span {color:var(--gold);}
+.logo span{color:var(--gold)}
 
-.nav-links {
+.nav-right{
   display:flex;
-  gap:23px;
   align-items:center;
+  gap:28px;
 }
 
-.nav-links a {
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:26px;
   font-size:12px;
+  font-weight:500;
+}
+
+.nav-links a{transition:.3s}
+.nav-links a:hover{color:var(--gold)}
+
+.nav-button{
+  border:1px solid var(--navy);
+  padding:11px 19px;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:5px;
+  border:1px solid rgba(20,43,73,.15);
+  border-radius:30px;
+  background:rgba(255,255,255,.5);
+}
+
+.language-box button{
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  padding:8px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
   transition:.3s;
 }
 
-.nav-links a:hover {color:var(--gold);}
-
-.right-nav {
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.language {
-  border:1px solid var(--line);
-  background:rgba(255,253,249,.8);
-  color:var(--brown);
-  padding:9px 11px;
-  border-radius:30px;
-  cursor:pointer;
-  font-size:11px;
-}
-
-.language.active {
-  background:var(--brown);
+.language-box button.active{
+  background:var(--navy);
   color:white;
+}
+
+.language-box button:hover:not(.active){
+  background:#e9dfce;
 }
 
 /* HERO */
 
-.hero {
-  min-height:760px;
+.hero{
+  min-height:100vh;
+  padding:155px 0 90px;
   display:flex;
   align-items:center;
-  padding:125px 0 75px;
   position:relative;
   overflow:hidden;
-  background:
-    radial-gradient(circle at 10% 20%,#fffaf3 0,transparent 40%),
-    linear-gradient(120deg,#f8f2ea,#eee3d6);
 }
 
-.hero::before {
-  content:"";
+.hero::before{
+  content:"AM";
   position:absolute;
-  width:500px;
-  height:500px;
-  border:1px solid rgba(180,154,120,.25);
-  border-radius:50%;
-  right:-180px;
-  top:100px;
+  right:-20px;
+  top:15%;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(220px,35vw,520px);
+  color:rgba(20,43,73,.035);
+  font-weight:700;
+  pointer-events:none;
 }
 
-.hero-content {
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:65px;
-  align-items:center;
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:850px;
+  animation:appear 1.2s ease both;
 }
 
-.hero-text {animation:appear 1s ease both;}
-
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:3px;
+.eyebrow{
   font-size:11px;
+  letter-spacing:4px;
+  color:var(--gold);
   margin-bottom:25px;
 }
 
-.hero h1 {
-  font-family:'Playfair Display','Noto Sans Armenian',serif;
-  font-size:clamp(38px,5vw,66px);
-  font-weight:400;
-  line-height:1.3;
-  margin-bottom:18px;
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5.3vw,72px);
+  font-weight:500;
+  line-height:1.2;
+  margin-bottom:25px;
+  max-width:780px;
 }
 
-.hero h1 span {color:var(--gold);}
-
-.hero-subtitle {
-  font-size:17px;
-  line-height:1.9;
-  color:var(--muted);
-}
-
-.hero-position {
-  font-size:13px;
+.hero h1 span{
   color:var(--gold);
-  margin:12px 0 32px;
-  line-height:1.8;
+  font-style:italic;
 }
 
-.hero-buttons {
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
+.hero p{
+  font-size:14px;
+  line-height:2;
+  max-width:590px;
+  color:#526078;
+  margin-bottom:35px;
 }
 
-.btn {
+.primary-btn{
   display:inline-flex;
-  justify-content:center;
   align-items:center;
-  padding:15px 25px;
-  border-radius:3px;
+  gap:25px;
+  background:var(--navy);
+  color:white;
+  padding:16px 25px;
   font-size:12px;
   transition:.35s;
-  cursor:pointer;
 }
 
-.btn-primary {
-  background:var(--brown);
-  color:white;
-}
-
-.btn-primary:hover {
+.primary-btn:hover{
   background:var(--gold);
-  transform:translateY(-3px);
+  transform:translateY(-4px);
 }
 
-.btn-outline {
-  border:1px solid var(--gold);
-}
+.primary-btn span{font-size:19px}
 
-.btn-outline:hover {
-  background:var(--gold);
-  color:white;
-}
-
-/* HERO PHOTO */
-
-.hero-image {
-  position:relative;
-  max-width:470px;
-  width:100%;
-  margin-left:auto;
-  animation:imageAppear 1.2s ease both;
-}
-
-.hero-image::before {
-  content:"";
+.hero-bottom{
   position:absolute;
-  inset:-17px 17px 17px -17px;
-  border:1px solid var(--gold);
-  z-index:0;
+  bottom:35px;
+  left:6%;
+  right:6%;
+  display:flex;
+  justify-content:space-between;
+  color:#8d8d89;
+  font-size:10px;
+  letter-spacing:2px;
 }
 
-.hero-image img {
-  display:block;
-  position:relative;
-  z-index:1;
-  width:100%;
-  height:530px;
-  object-fit:cover;
-  object-position:center;
-  box-shadow:0 20px 55px rgba(73,56,47,.12);
+/* GENERAL */
+
+section{padding:100px 0}
+
+.section-label{
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:20px;
 }
 
-.image-caption {
-  position:absolute;
-  z-index:2;
-  bottom:20px;
-  left:-35px;
-  background:var(--white);
-  padding:18px 25px;
-  box-shadow:0 10px 30px rgba(73,56,47,.08);
+.section-title{
   font-family:'Playfair Display',serif;
-  font-size:15px;
+  font-size:clamp(33px,4.5vw,55px);
+  font-weight:500;
+  line-height:1.3;
 }
 
-/* GENERAL SECTIONS */
-
-section {padding:95px 0;}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:55px;
-}
-
-.section-heading .eyebrow {margin-bottom:15px;}
-
-.section-heading h2 {
-  font-family:'Playfair Display','Noto Sans Armenian',serif;
-  font-size:clamp(30px,4vw,43px);
-  font-weight:400;
-}
-
-.section-heading p {
-  color:var(--muted);
+.section-description{
+  color:#647084;
   font-size:13px;
-  margin-top:15px;
-  line-height:1.9;
+  line-height:2;
+  max-width:600px;
+  margin-top:22px;
 }
 
 /* ABOUT */
 
-.about {background:var(--white);}
-
-.about-content {
-  max-width:850px;
-  margin:auto;
-  text-align:center;
+.about{
+  background:var(--navy);
+  color:var(--cream);
 }
 
-.about-content p {
-  font-size:15px;
-  line-height:2.2;
-  color:var(--muted);
-}
-
-/* SPECIALTY */
-
-.specialty {background:var(--cream);}
-
-.specialty-grid {
+.about-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:25px;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
 }
 
-.specialty-card {
-  background:var(--white);
-  padding:42px 35px;
-  border:1px solid var(--line);
-  transition:.4s;
+.about .section-description{color:#c2cbd7}
+
+.about-number{
+  font-family:'Playfair Display',serif;
+  font-size:150px;
+  color:rgba(255,255,255,.08);
+  line-height:1;
 }
 
-.specialty-card:hover {
-  transform:translateY(-7px);
-  box-shadow:0 20px 40px rgba(73,56,47,.08);
+.about-note{
+  border-top:1px solid rgba(255,255,255,.2);
+  margin-top:35px;
+  padding-top:25px;
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-style:italic;
+  color:#d2c0a5;
 }
 
-.specialty-icon {
-  font-size:30px;
-  color:var(--gold);
-  margin-bottom:20px;
-}
+/* SERVICES */
 
-.specialty-card h3 {
-  font-family:'Playfair Display','Noto Sans Armenian',serif;
-  font-size:23px;
-  font-weight:400;
-  margin-bottom:12px;
-}
+.services-header{margin-bottom:65px}
 
-.specialty-card p {
-  font-size:13px;
-  line-height:1.9;
-  color:var(--muted);
-}
-
-/* PHOTO GALLERY */
-
-.photo-gallery {
-  background:var(--cream);
-  padding:95px 0;
-}
-
-.gallery-grid {
+.services-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:22px;
+  gap:20px;
 }
 
-.gallery-item {
-  height:390px;
-  overflow:hidden;
-  position:relative;
-  background:var(--cream2);
-  border:1px solid var(--line);
-  cursor:pointer;
-  box-shadow:0 12px 30px rgba(73,56,47,.07);
-}
-
-.gallery-item img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:transform .8s ease;
-}
-
-.gallery-item:hover img {
-  transform:scale(1.07);
-}
-
-.gallery-item::after {
-  content:"✧";
-  position:absolute;
-  right:16px;
-  bottom:13px;
-  color:white;
-  font-size:23px;
-  opacity:0;
+.service-card{
+  padding:42px 30px;
+  border:1px solid #e4ddcf;
+  min-height:270px;
   transition:.4s;
-  text-shadow:0 2px 8px rgba(0,0,0,.4);
+  background:rgba(255,255,255,.3);
 }
 
-.gallery-item:hover::after {opacity:1;}
-
-/* LIGHTBOX */
-
-#photoLightbox {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:rgba(35,27,22,.95);
-  align-items:center;
-  justify-content:center;
-  padding:30px;
+.service-card:hover{
+  background:white;
+  transform:translateY(-9px);
+  box-shadow:0 20px 50px rgba(20,43,73,.07);
 }
 
-#photoLightbox img {
-  max-width:90%;
-  max-height:85vh;
-  object-fit:contain;
-  animation:appear .3s ease;
-}
-
-#photoLightbox .close {
-  position:absolute;
-  top:18px;
-  right:30px;
-  color:white;
-  font-size:43px;
-  cursor:pointer;
-  background:none;
-  border:0;
-}
-
-/* EXPERIENCE */
-
-.experience {background:var(--white);}
-
-.timeline {
-  max-width:800px;
-  margin:auto;
-  position:relative;
-}
-
-.timeline::before {
-  content:"";
-  position:absolute;
-  left:9px;
-  top:8px;
-  bottom:10px;
-  width:1px;
-  background:var(--line);
-}
-
-.timeline-item {
-  position:relative;
-  padding:0 0 38px 40px;
-}
-
-.timeline-item::before {
-  content:"";
-  position:absolute;
-  left:3px;
-  top:7px;
-  width:13px;
-  height:13px;
-  background:var(--gold);
-  border-radius:50%;
-  border:3px solid var(--white);
-  box-shadow:0 0 0 1px var(--gold);
-}
-
-.timeline-date {
-  font-size:12px;
+.service-icon{
+  font-family:'Playfair Display',serif;
   color:var(--gold);
-  margin-bottom:10px;
+  font-size:36px;
+  margin-bottom:32px;
 }
 
-.timeline-item h3 {
-  font-size:16px;
-  font-weight:600;
-  margin-bottom:8px;
+.service-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:17px;
 }
 
-.timeline-item p {
-  font-size:13px;
+.service-card p{
+  font-size:12px;
   line-height:1.9;
-  color:var(--muted);
+  color:#687489;
 }
 
-/* EDUCATION */
+/* PROCESS */
 
-.education {background:var(--cream);}
+.process{background:var(--cream2)}
 
-.education-grid,
-.course-grid {
+.process-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  margin-top:65px;
+}
+
+.process-item{
+  border-top:1px solid #c7b79f;
+  padding-top:25px;
+}
+
+.process-item span{
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+}
+
+.process-item h3{
+  font-size:16px;
+  margin:20px 0 13px;
+}
+
+.process-item p{
+  font-size:12px;
+  color:#647084;
+  line-height:1.9;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:25px;
-  max-width:900px;
-  margin:auto;
+  margin-top:55px;
 }
 
-.education-card {
+.portfolio-card{
+  min-height:270px;
   padding:35px;
-  background:var(--white);
-  border:1px solid var(--line);
+  background:var(--navy);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
 }
 
-.education-card .year {
-  color:var(--gold);
-  font-size:13px;
-  margin-bottom:15px;
+.portfolio-card:nth-child(2),
+.portfolio-card:nth-child(3){
+  background:#e8dfd0;
+  color:var(--navy);
 }
 
-.education-card h3 {
-  font-family:'Playfair Display','Noto Sans Armenian',serif;
-  font-size:20px;
-  font-weight:400;
-  margin-bottom:12px;
+.portfolio-card:hover{transform:translateY(-7px)}
+
+.portfolio-number{
+  position:absolute;
+  right:20px;
+  top:5px;
+  font-family:'Playfair Display',serif;
+  font-size:110px;
+  opacity:.09;
 }
 
-.education-card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
+.portfolio-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  margin-bottom:10px;
 }
 
-/* COURSES */
-
-.courses {background:var(--white);}
-
-.course-card {
-  padding:35px;
-  background:var(--cream);
-  border-left:3px solid var(--gold);
-}
-
-.course-card h3 {
-  font-size:17px;
-  font-weight:500;
-  margin-bottom:12px;
-}
-
-.course-card p {
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.8;
+.portfolio-card p{
+  font-size:12px;
+  opacity:.75;
 }
 
 /* CONTACT */
 
-.contact {background:#eee5d9;}
-
-.contact-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-  align-items:center;
-}
-
-.contact-info h2 {
-  font-family:'Playfair Display','Noto Sans Armenian',serif;
-  font-size:40px;
-  font-weight:400;
-  margin-bottom:20px;
-}
-
-.contact-info>p {
-  color:var(--muted);
-  font-size:14px;
-  line-height:2;
-  margin-bottom:30px;
-}
-
-.contact-detail {
-  padding:17px 0;
-  border-bottom:1px solid rgba(73,56,47,.15);
-  font-size:14px;
-}
-
-.contact-detail span {
-  display:block;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:1px;
-  margin-bottom:7px;
-}
-
-.contact-detail a:hover {color:var(--gold);}
-
-.contact-box {
-  background:var(--white);
-  padding:45px;
+.contact{
+  background:var(--navy);
+  color:white;
   text-align:center;
 }
 
-.contact-box h3 {
-  font-family:'Playfair Display','Noto Sans Armenian',serif;
-  font-size:27px;
-  font-weight:400;
-  margin-bottom:15px;
+.contact .section-description{
+  margin:25px auto 35px;
+  color:#c2cbd7;
 }
 
-.contact-box p {
+.contact .section-title{
+  max-width:800px;
+  margin:auto;
+}
+
+.contact .primary-btn{
+  background:var(--cream);
+  color:var(--navy);
+}
+
+.contact .primary-btn:hover{
+  background:var(--gold);
+  color:white;
+}
+
+/* INSTAGRAM */
+
+.instagram-section{
+  background:var(--cream);
+  padding:90px 20px;
+  text-align:center;
+  border-top:1px solid #e8dfd0;
+}
+
+.instagram-content{
+  max-width:650px;
+  margin:auto;
+}
+
+.instagram-icon{
+  font-size:48px;
+  color:var(--gold);
+  margin-bottom:20px;
+  transition:.5s;
+  display:inline-block;
+}
+
+.instagram-content:hover .instagram-icon{
+  transform:rotate(12deg) scale(1.12);
+}
+
+.instagram-label{
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:10px;
+  margin-bottom:20px;
+}
+
+.instagram-content h2{
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:clamp(30px,5vw,45px);
+  font-weight:500;
+}
+
+.instagram-content p{
+  color:#647084;
   font-size:13px;
-  color:var(--muted);
-  line-height:1.9;
-  margin-bottom:25px;
+  line-height:2;
+  margin:20px 0 30px;
+}
+
+.instagram-content a{
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  padding:15px 27px;
+  background:var(--navy);
+  color:white;
+  font-size:13px;
+  transition:.35s;
+}
+
+.instagram-content a:hover{
+  background:var(--gold);
+  transform:translateY(-4px);
 }
 
 /* FOOTER */
 
-footer {
+footer{
   padding:35px 0;
-  background:#49382f;
-  color:#f7f1e9;
-  text-align:center;
+  background:#10233c;
+  color:#b7c0cd;
 }
 
-.footer-logo {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  letter-spacing:2px;
-  margin-bottom:12px;
-}
-
-footer p {
+.footer-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
   font-size:11px;
-  color:#d2c4b5;
-  line-height:2;
 }
 
-.footer-social {margin:15px 0;}
-
-.footer-social a {
-  color:#d9b994;
-  font-size:13px;
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:white;
+  letter-spacing:2px;
 }
 
 /* ANIMATIONS */
 
-@keyframes appear {
-  from {opacity:0;transform:translateY(25px);}
-  to {opacity:1;transform:translateY(0);}
+@keyframes appear{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes imageAppear {
-  from {opacity:0;transform:translateX(30px);}
-  to {opacity:1;transform:translateX(0);}
-}
-
-.reveal {
+.reveal{
   opacity:0;
-  transform:translateY(25px);
+  transform:translateY(30px);
   transition:opacity .8s ease,transform .8s ease;
 }
 
-.reveal.visible {
+.reveal.visible{
   opacity:1;
   transform:translateY(0);
 }
 
 /* MOBILE */
 
-@media(max-width:900px) {
-  .nav-links {display:none;}
-  .hero-content {gap:35px;}
-  .hero-image img {height:440px;}
+@media(max-width:900px){
+  .nav-links{gap:12px;font-size:10px}
+  .nav-right{gap:12px}
+  .about-grid{gap:35px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
 }
 
-@media(max-width:700px) {
-  header {padding:18px 0;}
-  .logo {font-size:19px;}
-  .right-nav {gap:4px;}
-  .language {padding:7px 8px;font-size:10px;}
+@media(max-width:650px){
+  .container{width:89%}
 
-  .hero {
-    padding:110px 0 65px;
-    min-height:auto;
+  header{padding:14px 0}
+
+  .nav{flex-wrap:wrap;gap:12px}
+
+  .logo{font-size:22px}
+
+  .nav-right{
+    width:100%;
+    justify-content:space-between;
   }
 
-  .hero-content {
+  .nav-links{
+    gap:12px;
+    font-size:10px;
+  }
+
+  .nav-links a:nth-child(2),
+  .nav-links a:nth-child(3),
+  .nav-button{
+    display:none;
+  }
+
+  .language-box button{
+    padding:7px 9px;
+    font-size:10px;
+  }
+
+  .hero{
+    min-height:90vh;
+    padding-top:170px;
+  }
+
+  .hero h1{
+    font-size:36px;
+    line-height:1.25;
+  }
+
+  .hero p{font-size:13px}
+
+  .hero-bottom{
+    font-size:8px;
+    letter-spacing:1px;
+    gap:10px;
+  }
+
+  section{padding:75px 0}
+
+  .about-grid,
+  .services-grid,
+  .process-grid,
+  .portfolio-grid{
     grid-template-columns:1fr;
-    gap:45px;
   }
 
-  .hero-text {text-align:center;}
-  .hero h1 {font-size:42px;}
-  .hero-buttons {justify-content:center;}
+  .about-number{font-size:100px}
 
-  .hero-image {
-    max-width:380px;
-    margin:auto;
+  .service-card{min-height:auto}
+
+  .footer-content{
+    flex-direction:column;
+    text-align:center;
   }
-
-  .hero-image img {height:430px;}
-  .image-caption {left:-5px;}
-
-  section {padding:70px 0;}
-
-  .specialty-grid,
-  .education-grid,
-  .course-grid,
-  .contact-grid {
-    grid-template-columns:1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns:1fr;
-    gap:20px;
-  }
-
-  .gallery-item {height:430px;}
-
-  .contact-box {padding:35px 20px;}
-  .contact-info h2 {font-size:33px;}
 }
 
-@media(min-width:701px) and (max-width:1000px) {
-  .gallery-grid {grid-template-columns:repeat(2,1fr);}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
     scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
+    animation:none!important;
+    transition:none!important;
   }
 }
 </style>
@@ -709,22 +618,26 @@ footer p {
 <body>
 
 <header>
-  <div class="container navbar">
-    <a href="#home" class="logo">ZARUHI <span>G.</span></a>
+  <div class="container nav">
 
-    <nav class="nav-links">
-      <a href="#about" data-i18n="navAbout">Իմ մասին</a>
-      <a href="#experience" data-i18n="navExperience">Գործունեություն</a>
-      <a href="#education" data-i18n="navEducation">Կրթություն</a>
-      <a href="#courses" data-i18n="navCourses">Դասընթացներ</a>
-      <a href="#gallery" data-i18n="navGallery">Լուսանկարներ</a>
-      <a href="#contact" data-i18n="navContact">Կապ</a>
-    </nav>
+    <a href="#" class="logo">AM <span>PROJECT</span></a>
 
-    <div class="right-nav">
-      <button class="language active" data-lang="hy">ՀԱՅ</button>
-      <button class="language" data-lang="ru">РУС</button>
-      <button class="language" data-lang="en">ENG</button>
+    <div class="nav-right">
+
+      <nav class="nav-links">
+        <a href="#about" data-i18n="navAbout">Մեր մասին</a>
+        <a href="#services" data-i18n="navServices">Ծառայություններ</a>
+        <a href="#process" data-i18n="navProcess">Գործընթաց</a>
+        <a href="#portfolio" data-i18n="navPortfolio">Աշխատանքներ</a>
+        <a href="#contact" class="nav-button" data-i18n="navContact">Կապ մեզ հետ ↗</a>
+      </nav>
+
+      <div class="language-box" aria-label="Choose language">
+        <button type="button" data-lang="hy" class="active">ՀԱՅ</button>
+        <button type="button" data-lang="ru">РУС</button>
+        <button type="button" data-lang="en">ENG</button>
+      </div>
+
     </div>
   </div>
 </header>
@@ -733,238 +646,209 @@ footer p {
 
 <!-- HERO -->
 
-<section class="hero" id="home">
-  <div class="container hero-content">
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
 
-    <div class="hero-text">
-      <div class="eyebrow" data-i18n="eyebrow">Բժշկական մասնագիտական պրոֆիլ</div>
+      <div class="eyebrow" data-i18n="eyebrow">WELCOME TO AM PROJECT</div>
 
-      <h1 data-i18n="name">Զարուհի <span>Գրիգորյան</span></h1>
+      <h1 data-i18n="heroTitle">
+        Ձեր գաղափարը՝<br>
+        մեր <span>ստեղծագործությունը։</span>
+      </h1>
 
-      <p class="hero-subtitle" data-i18n="specialty">
-        Գինեկոլոգ, ուրոգինեկոլոգ
+      <p data-i18n="heroText">
+        Մենք ստեղծում ենք ժամանակակից, գեղեցիկ և ֆունկցիոնալ
+        կայքեր, որոնք արտահայտում են Ձեր բրենդի ինքնությունը
+        և դարձնում այն առանձնահատուկ թվային աշխարհում։
       </p>
 
-      <p class="hero-position" data-i18n="position">
-        Ուրոգինեկոլոգիական ծառայության պատասխանատու
-      </p>
+      <a href="#services" class="primary-btn">
+        <span data-i18n="heroButton">Բացահայտել մեր ծառայությունները</span>
+        <span>↗</span>
+      </a>
 
-      <div class="hero-buttons">
-        <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
-        target="_blank" rel="noopener" class="btn btn-primary" data-i18n="booking">
-          Ամրագրել այց
-        </a>
-
-        <a href="#about" class="btn btn-outline" data-i18n="more">
-          Իմանալ ավելին
-        </a>
-      </div>
     </div>
+  </div>
 
-    <div class="hero-image">
-      <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353941.jpg?v=1798191193"
-      alt="Բժիշկ Զարուհի Գրիգորյան">
-
-      <div class="image-caption" data-i18n="caption">
-        Մասնագիտական հոգատարություն
-      </div>
-    </div>
-
+  <div class="hero-bottom">
+    <span>CREATIVE DIGITAL STUDIO</span>
+    <span>DESIGN · DEVELOPMENT · IDEAS</span>
   </div>
 </section>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-  <div class="container reveal">
-    <div class="section-heading">
-      <div class="eyebrow" data-i18n="aboutEyebrow">ԻՄ ՄԱՍԻՆ</div>
-      <h2 data-i18n="aboutTitle">Զարուհի Գրիգորյան</h2>
-      <p data-i18n="aboutSubtitle">Մասնագիտական փորձ և հոգատար մոտեցում</p>
-    </div>
+  <div class="container about-grid">
 
-    <div class="about-content">
-      <p data-i18n="aboutText">
-        Զարուհի Գրիգորյանը գինեկոլոգ և ուրոգինեկոլոգ է։
-        Նա զբաղեցնում է «Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»-ի
-        ուրոգինեկոլոգիական ծառայության պատասխանատուի պաշտոնը
-        և աշխատում է նաև «Ուիգմոր Քլինիք»-ում։
-        Նրա մասնագիտական գործունեությունը ներառում է
-        բազմամյա աշխատանք բժշկական կենտրոններում և
-        շարունակական մասնագիտական զարգացում։
+    <div class="reveal">
+      <div class="section-label" data-i18n="aboutLabel">01 — ABOUT US</div>
+
+      <h2 class="section-title" data-i18n="aboutTitle">
+        Մենք ստեղծում ենք ավելին, քան պարզապես կայքեր։
+      </h2>
+
+      <p class="section-description" data-i18n="aboutText">
+        AM PROJECT-ը թվային ստեղծագործական հարթակ է,
+        որտեղ յուրաքանչյուր գաղափար վերածվում է
+        յուրահատուկ առցանց ներկայության։
+        Մեր նպատակն է միավորել նրբագեղ դիզայնը,
+        հարմարավետ օգտագործումն ու ժամանակակից տեխնոլոգիաները։
       </p>
-    </div>
-  </div>
-</section>
 
-<!-- SPECIALTY -->
-
-<section class="specialty">
-  <div class="container reveal">
-    <div class="section-heading">
-      <div class="eyebrow" data-i18n="specialtyEyebrow">ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ</div>
-      <h2 data-i18n="specialtyTitle">Մասնագիտական ուղղություններ</h2>
+      <div class="about-note">Every detail matters.</div>
     </div>
 
-    <div class="specialty-grid">
-      <div class="specialty-card">
-        <div class="specialty-icon">✧</div>
-        <h3 data-i18n="gynecology">Գինեկոլոգիա</h3>
-        <p data-i18n="gynecologyText">
-          Կանանց առողջության պահպանման և գինեկոլոգիական
-          մասնագիտական խնամքի ուղղություն։
-        </p>
-      </div>
+    <div class="reveal">
+      <div class="about-number">AM.</div>
 
-      <div class="specialty-card">
-        <div class="specialty-icon">✧</div>
-        <h3 data-i18n="uro">Ուրոգինեկոլոգիա</h3>
-        <p data-i18n="uroText">
-          Կանանց միզասեռական համակարգի և կոնքի հատակի
-          առողջությանն առնչվող մասնագիտական ուղղություն։
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PHOTO GALLERY -->
-
-<section class="photo-gallery" id="gallery">
-  <div class="container reveal">
-
-    <div class="section-heading">
-      <div class="eyebrow" data-i18n="galleryEyebrow">PHOTO GALLERY</div>
-      <h2 data-i18n="galleryTitle">Լուսանկարների պատկերասրահ</h2>
-      <p data-i18n="gallerySubtitle">
-        Մասնագիտական գործունեություն և աշխատանքային պահեր
+      <p class="section-description" data-i18n="aboutSecond">
+        Յուրաքանչյուր նախագիծ մեզ համար նոր պատմություն է։
+        Մենք կարևորում ենք մանրուքները, գույների
+        ներդաշնակությունը և այն զգացողությունը,
+        որը կայքը փոխանցում է իր այցելուներին։
       </p>
     </div>
 
-    <div class="gallery-grid">
+  </div>
+</section>
 
-      <div class="gallery-item">
-        <img
-        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353964.jpg?v=1798191555"
-        alt="Զարուհի Գրիգորյան"
-        loading="lazy">
+<!-- SERVICES -->
+
+<section id="services">
+  <div class="container">
+
+    <div class="services-header reveal">
+      <div class="section-label" data-i18n="servicesLabel">02 — WHAT WE DO</div>
+      <h2 class="section-title" data-i18n="servicesTitle">Մեր ծառայությունները</h2>
+      <p class="section-description" data-i18n="servicesText">
+        Թվային լուծումներ՝ ստեղծված Ձեր գաղափարները իրականություն դարձնելու համար։
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">01</div>
+        <h3 data-i18n="service1Title">Կայքերի ստեղծում</h3>
+        <p data-i18n="service1Text">Ժամանակակից և անհատական դիզայնով կայքեր՝ Ձեր բիզնեսի կամ անձնական նախագծի համար։</p>
       </div>
 
-      <div class="gallery-item">
-        <img
-        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353963.jpg?v=1798191548"
-        alt="Զարուհի Գրիգորյան"
-        loading="lazy">
+      <div class="service-card reveal">
+        <div class="service-icon">02</div>
+        <h3 data-i18n="service2Title">Օնլայն խանութներ</h3>
+        <p data-i18n="service2Text">Գեղեցիկ և հարմարավետ առցանց խանութներ՝ ապրանքների ներկայացման և վաճառքի համար։</p>
       </div>
 
-      <div class="gallery-item">
-        <img
-        src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/5292018351926353965.jpg?v=1798191559"
-        alt="Զարուհի Գրիգորյան"
-        loading="lazy">
+      <div class="service-card reveal">
+        <div class="service-icon">03</div>
+        <h3 data-i18n="service3Title">Անհատական կայքեր</h3>
+        <p data-i18n="service3Text">Անձնական էջեր, մասնագիտական պորտֆոլիոներ և ծառայությունների ներկայացման կայքեր։</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">04</div>
+        <h3 data-i18n="service4Title">Վեբ դիզայն</h3>
+        <p data-i18n="service4Text">Գույների, տառատեսակների և կառուցվածքի ներդաշնակ համադրություն։</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">05</div>
+        <h3 data-i18n="service5Title">Կայքի կատարելագործում</h3>
+        <p data-i18n="service5Text">Գոյություն ունեցող կայքերի դիզայնի, կառուցվածքի և տեսքի բարելավում։</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">06</div>
+        <h3 data-i18n="service6Title">Անիմացիաներ</h3>
+        <p data-i18n="service6Text">Նուրբ շարժումներ, ինտերակտիվ տարրեր և ժամանակակից վիզուալ էֆեկտներ։</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
+<!-- PROCESS -->
 
-<section class="experience" id="experience">
-  <div class="container reveal">
+<section class="process" id="process">
+  <div class="container">
 
-    <div class="section-heading">
-      <div class="eyebrow" data-i18n="expEyebrow">ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ</div>
-      <h2 data-i18n="expTitle">Գործունեություն</h2>
+    <div class="reveal">
+      <div class="section-label" data-i18n="processLabel">03 — OUR PROCESS</div>
+      <h2 class="section-title" data-i18n="processTitle">Գաղափարից մինչև իրականություն</h2>
+      <p class="section-description" data-i18n="processText">
+        Յուրաքանչյուր նախագիծ անցնում է մտածված և կազմակերպված ստեղծագործական ճանապարհ։
+      </p>
     </div>
 
-    <div class="timeline">
+    <div class="process-grid">
 
-      <div class="timeline-item">
-        <div class="timeline-date">02.2023 — <span data-i18n="present">Մինչ այսօր</span></div>
-        <h3 data-i18n="job1">«Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»</h3>
-        <p data-i18n="job1desc">Ուրոգինեկոլոգիական ծառայության պատասխանատու, ուրոգինեկոլոգ</p>
+      <div class="process-item reveal">
+        <span>01</span>
+        <h3 data-i18n="step1Title">Գաղափար</h3>
+        <p data-i18n="step1Text">Ծանոթանում ենք Ձեր նպատակներին և պատկերացումներին։</p>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-date">02.2023 — <span data-i18n="present">Մինչ այսօր</span></div>
-        <h3 data-i18n="job2">«Ուիգմոր Քլինիք»</h3>
-        <p data-i18n="job2desc">Գինեկոլոգ</p>
+      <div class="process-item reveal">
+        <span>02</span>
+        <h3 data-i18n="step2Title">Դիզայն</h3>
+        <p data-i18n="step2Text">Մշակում ենք կայքի անհատական ոճն ու կառուցվածքը։</p>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-date">01.10.2014 — 31.12.2022</div>
-        <h3 data-i18n="job3">Հայ-ամերիկյան առողջության կենտրոն</h3>
-        <p data-i18n="job3desc">Մանկաբարձ-գինեկոլոգ</p>
+      <div class="process-item reveal">
+        <span>03</span>
+        <h3 data-i18n="step3Title">Ստեղծում</h3>
+        <p data-i18n="step3Text">Կառուցում և ծրագրավորում ենք կայքը։</p>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-date">01.07.2003 — 01.07.2004</div>
-        <h3 data-i18n="job4">«Արմենիա» Հանրապետական բժշկական կենտրոն</h3>
-        <p data-i18n="job4desc">Մանկաբարձ-գինեկոլոգի օգնական</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-
-<section class="education" id="education">
-  <div class="container reveal">
-    <div class="section-heading">
-      <div class="eyebrow" data-i18n="eduEyebrow">ՄԱՍՆԱԳԻՏԱԿԱՆ ԿՐԹՈՒԹՅՈՒՆ</div>
-      <h2 data-i18n="eduTitle">Կրթություն</h2>
-    </div>
-
-    <div class="education-grid">
-
-      <div class="education-card">
-        <div class="year">2010 — 2014</div>
-        <h3 data-i18n="edu1">Մանկաբարձություն և գինեկոլոգիա</h3>
-        <p data-i18n="edu1desc">
-          Մոր և մանկան առողջության պահպանման գիտահետազոտական կենտրոն,
-          օրդինատուրա՝ մանկաբարձության և գինեկոլոգիայի ամբիոնում։
-        </p>
-      </div>
-
-      <div class="education-card">
-        <div class="year">2004 — 2010</div>
-        <h3 data-i18n="edu2">Բժշկական կրթություն</h3>
-        <p data-i18n="edu2desc">
-          Երևանի պետական բժշկական համալսարան,
-          ընդհանուր բժշկության ամբիոն, բժիշկ։
-        </p>
+      <div class="process-item reveal">
+        <span>04</span>
+        <h3 data-i18n="step4Title">Գործարկում</h3>
+        <p data-i18n="step4Text">Պատրաստում ենք կայքը հրապարակման և օգտագործման համար։</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- COURSES -->
+<!-- PORTFOLIO -->
 
-<section class="courses" id="courses">
-  <div class="container reveal">
-    <div class="section-heading">
-      <div class="eyebrow" data-i18n="courseEyebrow">ՇԱՐՈՒՆԱԿԱԿԱՆ ԶԱՐԳԱՑՈՒՄ</div>
-      <h2 data-i18n="courseTitle">Դասընթացներ և վկայականներ</h2>
+<section id="portfolio">
+  <div class="container">
+
+    <div class="reveal">
+      <div class="section-label" data-i18n="portfolioLabel">04 — OUR PROJECTS</div>
+      <h2 class="section-title" data-i18n="portfolioTitle">Մեր ստեղծագործական աշխարհը</h2>
+      <p class="section-description" data-i18n="portfolioText">
+        Յուրաքանչյուր նախագիծ անհատական մոտեցման և ստեղծագործական աշխատանքի արդյունք է։
+      </p>
     </div>
 
-    <div class="course-grid">
+    <div class="portfolio-grid">
 
-      <div class="course-card">
-        <h3 data-i18n="course1">Լապարոսկոպիկ վիրաբուժության հիմնական կուրս</h3>
-        <p data-i18n="course1desc">
-          2015 թ. · Կլերմոն-Ֆերան, Ֆրանսիա
-        </p>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-number">01</div>
+        <h3>Creative Websites</h3>
+        <p data-i18n="portfolio1">Ժամանակակից կայքեր և անհատական նախագծեր</p>
       </div>
 
-      <div class="course-card">
-        <h3>ENDO Dubai 2018</h3>
-        <p data-i18n="course2desc">
-          2018 թ. · Դուբայ, Արաբական Միացյալ Էմիրություններ
-        </p>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-number">02</div>
+        <h3>Online Stores</h3>
+        <p data-i18n="portfolio2">Էլեկտրոնային առևտրի լուծումներ</p>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-number">03</div>
+        <h3>Personal Brands</h3>
+        <p data-i18n="portfolio3">Անհատական բրենդների թվային ներկայացում</p>
+      </div>
+
+      <div class="portfolio-card reveal">
+        <div class="portfolio-number">04</div>
+        <h3>Web Design</h3>
+        <p data-i18n="portfolio4">Նրբագեղ և ժամանակակից դիզայն</p>
       </div>
 
     </div>
@@ -974,313 +858,299 @@ footer p {
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
-  <div class="container contact-grid reveal">
+  <div class="container reveal">
 
-    <div class="contact-info">
-      <div class="eyebrow" data-i18n="contactEyebrow">ԿԱՊ</div>
-      <h2 data-i18n="contactTitle">Կապ հաստատել</h2>
+    <div class="section-label" data-i18n="contactLabel">05 — LET'S CREATE TOGETHER</div>
 
-      <p data-i18n="contactText">
-        Գրանցվելու կամ լրացուցիչ տեղեկություն ստանալու համար
-        կարող եք կապ հաստատել ստորև նշված միջոցներով։
-      </p>
+    <h2 class="section-title" data-i18n="contactTitle">
+      Ունե՞ք գաղափար։<br>
+      Եկեք այն դարձնենք իրականություն։
+    </h2>
 
-      <div class="contact-detail">
-        <span data-i18n="phoneLabel">ՀԵՌԱԽՈՍ</span>
-        <a href="tel:+37412345678">+374 12 345 678</a>
-      </div>
+    <p class="section-description" data-i18n="contactText">
+      Ձեր հաջորդ նախագիծը կարող է սկսվել հենց այստեղից։
+      Կապ հաստատեք մեզ հետ և միասին ստեղծենք ինչ-որ յուրահատուկ բան։
+    </p>
 
-      <div class="contact-detail">
-        <span>INSTAGRAM</span>
-        <a href="https://www.instagram.com/dr.zaruhi_grigoryan/"
-        target="_blank" rel="noopener">@dr.zaruhi_grigoryan</a>
-      </div>
-    </div>
+    <a href="https://www.instagram.com/amproject.am/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="primary-btn">
+      <span data-i18n="contactButton">Սկսել համագործակցությունը</span>
+      <span>↗</span>
+    </a>
 
-    <div class="contact-box">
-      <h3 data-i18n="appointmentTitle">Գրանցվել այցի</h3>
-      <p data-i18n="appointmentText">
-        Ընտրեք առցանց գրանցումը և ամրագրեք Ձեր այցը։
-      </p>
+  </div>
+</section>
 
-      <a href="https://booking.wigmore.am/hy/booking?branch=cmetlkl850002lwribfyax3op&kind=paid&service=cmke3j7n200rnlw4494p3sy13&doctor=cmgp68z3m000alwa9x2xmseyg"
-      target="_blank" rel="noopener" class="btn btn-primary" data-i18n="booking">
-        Ամրագրել այց
-      </a>
-    </div>
+<!-- INSTAGRAM -->
+
+<section class="instagram-section">
+  <div class="instagram-content">
+
+    <div class="instagram-icon">◎</div>
+    <div class="instagram-label">LET'S CONNECT</div>
+
+    <h2 data-i18n="instagramTitle">Follow Our Creative Journey</h2>
+
+    <p data-i18n="instagramText">
+      Ideas become beautiful digital experiences.
+      Discover more of our creative world.
+    </p>
+
+    <a href="https://www.instagram.com/amproject.am/"
+       target="_blank"
+       rel="noopener noreferrer">
+      <span>◎</span>
+      @amproject.am
+      <span>↗</span>
+    </a>
 
   </div>
 </section>
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container">
-    <div class="footer-logo">ZARUHI GRIGORYAN</div>
-    <p data-i18n="footerSpecialty">Գինեկոլոգ · Ուրոգինեկոլոգ</p>
-
-    <div class="footer-social">
-      <a href="https://www.instagram.com/dr.zaruhi_grigoryan/"
-      target="_blank" rel="noopener">@dr.zaruhi_grigoryan</a>
-    </div>
-
-    <p>© <span id="year"></span> Zaruhi Grigoryan. <span data-i18n="rights">Բոլոր իրավունքները պաշտպանված են։</span></p>
+  <div class="container footer-content">
+    <div class="footer-logo">AM PROJECT</div>
+    <div data-i18n="footerText">Digital creativity. Thoughtful design.</div>
+    <div>© 2026 AM PROJECT. All rights reserved.</div>
   </div>
 </footer>
 
-<!-- PHOTO VIEWER -->
-
-<div id="photoLightbox" aria-label="Photo viewer">
-  <button class="close" aria-label="Close">&times;</button>
-  <img id="largePhoto" src="" alt="Zaruhi Grigoryan">
-</div>
-
 <script>
+
+/* THREE LANGUAGE TRANSLATIONS */
+
 const translations = {
+
 hy: {
-navAbout:"Իմ մասին",
-navExperience:"Գործունեություն",
-navEducation:"Կրթություն",
-navCourses:"Դասընթացներ",
-navGallery:"Լուսանկարներ",
-navContact:"Կապ",
-eyebrow:"Բժշկական մասնագիտական պրոֆիլ",
-name:'Զարուհի <span>Գրիգորյան</span>',
-specialty:"Գինեկոլոգ, ուրոգինեկոլոգ",
-position:"Ուրոգինեկոլոգիական ծառայության պատասխանատու",
-booking:"Ամրագրել այց",
-more:"Իմանալ ավելին",
-caption:"Մասնագիտական հոգատարություն",
-aboutEyebrow:"ԻՄ ՄԱՍԻՆ",
-aboutTitle:"Զարուհի Գրիգորյան",
-aboutSubtitle:"Մասնագիտական փորձ և հոգատար մոտեցում",
-aboutText:"Զարուհի Գրիգորյանը գինեկոլոգ և ուրոգինեկոլոգ է։ Նա զբաղեցնում է «Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»-ի ուրոգինեկոլոգիական ծառայության պատասխանատուի պաշտոնը և աշխատում է նաև «Ուիգմոր Քլինիք»-ում։ Նրա մասնագիտական գործունեությունը ներառում է բազմամյա աշխատանք բժշկական կենտրոններում և շարունակական մասնագիտական զարգացում։",
-specialtyEyebrow:"ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ",
-specialtyTitle:"Մասնագիտական ուղղություններ",
-gynecology:"Գինեկոլոգիա",
-gynecologyText:"Կանանց առողջության պահպանման և գինեկոլոգիական մասնագիտական խնամքի ուղղություն։",
-uro:"Ուրոգինեկոլոգիա",
-uroText:"Կանանց միզասեռական համակարգի և կոնքի հատակի առողջությանն առնչվող մասնագիտական ուղղություն։",
-galleryEyebrow:"ԼՈՒՍԱՆԿԱՐՆԵՐ",
-galleryTitle:"Լուսանկարների պատկերասրահ",
-gallerySubtitle:"Մասնագիտական գործունեություն և աշխատանքային պահեր",
-expEyebrow:"ՄԱՍՆԱԳԻՏԱԿԱՆ ՃԱՆԱՊԱՐՀ",
-expTitle:"Գործունեություն",
-present:"Մինչ այսօր",
-job1:"«Ուիգմոր Կանանց և Երեխաների Հիվանդանոց»",
-job1desc:"Ուրոգինեկոլոգիական ծառայության պատասխանատու, ուրոգինեկոլոգ",
-job2:"«Ուիգմոր Քլինիք»",
-job2desc:"Գինեկոլոգ",
-job3:"Հայ-ամերիկյան առողջության կենտրոն",
-job3desc:"Մանկաբարձ-գինեկոլոգ",
-job4:"«Արմենիա» Հանրապետական բժշկական կենտրոն",
-job4desc:"Մանկաբարձ-գինեկոլոգի օգնական",
-eduEyebrow:"ՄԱՍՆԱԳԻՏԱԿԱՆ ԿՐԹՈՒԹՅՈՒՆ",
-eduTitle:"Կրթություն",
-edu1:"Մանկաբարձություն և գինեկոլոգիա",
-edu1desc:"Մոր և մանկան առողջության պահպանման գիտահետազոտական կենտրոն, օրդինատուրա՝ մանկաբարձության և գինեկոլոգիայի ամբիոնում։",
-edu2:"Բժշկական կրթություն",
-edu2desc:"Երևանի պետական բժշկական համալսարան, ընդհանուր բժշկության ամբիոն, բժիշկ։",
-courseEyebrow:"ՇԱՐՈՒՆԱԿԱԿԱՆ ԶԱՐԳԱՑՈՒՄ",
-courseTitle:"Դասընթացներ և վկայականներ",
-course1:"Լապարոսկոպիկ վիրաբուժության հիմնական կուրս",
-course1desc:"2015 թ. · Կլերմոն-Ֆերան, Ֆրանսիա",
-course2desc:"2018 թ. · Դուբայ, Արաբական Միացյալ Էմիրություններ",
-contactEyebrow:"ԿԱՊ",
-contactTitle:"Կապ հաստատել",
-contactText:"Գրանցվելու կամ լրացուցիչ տեղեկություն ստանալու համար կարող եք կապ հաստատել ստորև նշված միջոցներով։",
-phoneLabel:"ՀԵՌԱԽՈՍ",
-appointmentTitle:"Գրանցվել այցի",
-appointmentText:"Ընտրեք առցանց գրանցումը և ամրագրեք Ձեր այցը։",
-footerSpecialty:"Գինեկոլոգ · Ուրոգինեկոլոգ",
-rights:"Բոլոր իրավունքները պաշտպանված են։"
+navAbout:"Մեր մասին",
+navServices:"Ծառայություններ",
+navProcess:"Գործընթաց",
+navPortfolio:"Աշխատանքներ",
+navContact:"Կապ մեզ հետ ↗",
+eyebrow:"WELCOME TO AM PROJECT",
+heroTitle:'Ձեր գաղափարը՝<br>մեր <span>ստեղծագործությունը։</span>',
+heroText:"Մենք ստեղծում ենք ժամանակակից, գեղեցիկ և ֆունկցիոնալ կայքեր, որոնք արտահայտում են Ձեր բրենդի ինքնությունը և դարձնում այն առանձնահատուկ թվային աշխարհում։",
+heroButton:"Բացահայտել մեր ծառայությունները",
+aboutLabel:"01 — ՄԵՐ ՄԱՍԻՆ",
+aboutTitle:"Մենք ստեղծում ենք ավելին, քան պարզապես կայքեր։",
+aboutText:"AM PROJECT-ը թվային ստեղծագործական հարթակ է, որտեղ յուրաքանչյուր գաղափար վերածվում է յուրահատուկ առցանց ներկայության։ Մեր նպատակն է միավորել նրբագեղ դիզայնը, հարմարավետ օգտագործումն ու ժամանակակից տեխնոլոգիաները։",
+aboutSecond:"Յուրաքանչյուր նախագիծ մեզ համար նոր պատմություն է։ Մենք կարևորում ենք մանրուքները, գույների ներդաշնակությունը և այն զգացողությունը, որը կայքը փոխանցում է իր այցելուներին։",
+servicesLabel:"02 — ՄԵՐ ԱՇԽԱՏԱՆՔԸ",
+servicesTitle:"Մեր ծառայությունները",
+servicesText:"Թվային լուծումներ՝ ստեղծված Ձեր գաղափարները իրականություն դարձնելու համար։",
+service1Title:"Կայքերի ստեղծում",
+service1Text:"Ժամանակակից և անհատական դիզայնով կայքեր՝ Ձեր բիզնեսի կամ անձնական նախագծի համար։",
+service2Title:"Օնլայն խանութներ",
+service2Text:"Գեղեցիկ և հարմարավետ առցանց խանութներ՝ ապրանքների ներկայացման և վաճառքի համար։",
+service3Title:"Անհատական կայքեր",
+service3Text:"Անձնական էջեր, մասնագիտական պորտֆոլիոներ և ծառայությունների ներկայացման կայքեր։",
+service4Title:"Վեբ դիզայն",
+service4Text:"Գույների, տառատեսակների և կառուցվածքի ներդաշնակ համադրություն։",
+service5Title:"Կայքի կատարելագործում",
+service5Text:"Գոյություն ունեցող կայքերի դիզայնի, կառուցվածքի և տեսքի բարելավում։",
+service6Title:"Անիմացիաներ",
+service6Text:"Նուրբ շարժումներ, ինտերակտիվ տարրեր և ժամանակակից վիզուալ էֆեկտներ։",
+processLabel:"03 — ՄԵՐ ԳՈՐԾԸՆԹԱՑԸ",
+processTitle:"Գաղափարից մինչև իրականություն",
+processText:"Յուրաքանչյուր նախագիծ անցնում է մտածված և կազմակերպված ստեղծագործական ճանապարհ։",
+step1Title:"Գաղափար",
+step1Text:"Ծանոթանում ենք Ձեր նպատակներին և պատկերացումներին։",
+step2Title:"Դիզայն",
+step2Text:"Մշակում ենք կայքի անհատական ոճն ու կառուցվածքը։",
+step3Title:"Ստեղծում",
+step3Text:"Կառուցում և ծրագրավորում ենք կայքը։",
+step4Title:"Գործարկում",
+step4Text:"Պատրաստում ենք կայքը հրապարակման և օգտագործման համար։",
+portfolioLabel:"04 — ՄԵՐ ՆԱԽԱԳԾԵՐԸ",
+portfolioTitle:"Մեր ստեղծագործական աշխարհը",
+portfolioText:"Յուրաքանչյուր նախագիծ անհատական մոտեցման և ստեղծագործական աշխատանքի արդյունք է։",
+portfolio1:"Ժամանակակից կայքեր և անհատական նախագծեր",
+portfolio2:"Էլեկտրոնային առևտրի լուծումներ",
+portfolio3:"Անհատական բրենդների թվային ներկայացում",
+portfolio4:"Նրբագեղ և ժամանակակից դիզայն",
+contactLabel:"05 — ՍՏԵՂԾԵՆՔ ՄԻԱՍԻՆ",
+contactTitle:"Ունե՞ք գաղափար։<br>Եկեք այն դարձնենք իրականություն։",
+contactText:"Ձեր հաջորդ նախագիծը կարող է սկսվել հենց այստեղից։ Կապ հաստատեք մեզ հետ և միասին ստեղծենք ինչ-որ յուրահատուկ բան։",
+contactButton:"Սկսել համագործակցությունը",
+instagramTitle:"Հետևեք մեր ստեղծագործական ճանապարհին",
+instagramText:"Գաղափարները վերածվում են գեղեցիկ թվային փորձառությունների։ Բացահայտեք մեր ստեղծագործական աշխարհը։",
+footerText:"Թվային ստեղծագործություն։ Մտածված դիզայն։"
 },
 
 ru: {
-navAbout:"Обо мне",
-navExperience:"Опыт работы",
-navEducation:"Образование",
-navCourses:"Курсы",
-navGallery:"Фотографии",
-navContact:"Контакты",
-eyebrow:"Профессиональный медицинский профиль",
-name:'Заруи <span>Григорян</span>',
-specialty:"Гинеколог, урогинеколог",
-position:"Руководитель службы урогинекологии",
-booking:"Записаться на приём",
-more:"Подробнее",
-caption:"Профессиональная забота",
-aboutEyebrow:"ОБО МНЕ",
-aboutTitle:"Заруи Григорян",
-aboutSubtitle:"Профессиональный опыт и внимательный подход",
-aboutText:"Заруи Григорян — гинеколог и урогинеколог. Она является руководителем службы урогинекологии в «Wigmore Women’s and Children’s Hospital», а также работает гинекологом в «Wigmore Clinic». Её профессиональный путь включает многолетний опыт работы в медицинских учреждениях и постоянное профессиональное развитие.",
-specialtyEyebrow:"СПЕЦИАЛИЗАЦИЯ",
-specialtyTitle:"Профессиональные направления",
-gynecology:"Гинекология",
-gynecologyText:"Профессиональное направление, связанное с женским здоровьем и гинекологической помощью.",
-uro:"Урогинекология",
-uroText:"Профессиональное направление, связанное со здоровьем мочеполовой системы женщин и тазового дна.",
-galleryEyebrow:"ФОТОГАЛЕРЕЯ",
-galleryTitle:"Фотогалерея",
-gallerySubtitle:"Профессиональная деятельность и рабочие моменты",
-expEyebrow:"ПРОФЕССИОНАЛЬНЫЙ ПУТЬ",
-expTitle:"Опыт работы",
-present:"По настоящее время",
-job1:"Wigmore Women’s and Children’s Hospital",
-job1desc:"Руководитель службы урогинекологии, урогинеколог",
-job2:"Wigmore Clinic",
-job2desc:"Гинеколог",
-job3:"Армяно-Американский центр здоровья",
-job3desc:"Акушер-гинеколог",
-job4:"Республиканский медицинский центр «Армения»",
-job4desc:"Ассистент акушера-гинеколога",
-eduEyebrow:"ПРОФЕССИОНАЛЬНОЕ ОБРАЗОВАНИЕ",
-eduTitle:"Образование",
-edu1:"Акушерство и гинекология",
-edu1desc:"Научно-исследовательский центр охраны здоровья матери и ребёнка. Ординатура на кафедре акушерства и гинекологии.",
-edu2:"Медицинское образование",
-edu2desc:"Ереванский государственный медицинский университет, факультет общей медицины, врач.",
-courseEyebrow:"ПРОФЕССИОНАЛЬНОЕ РАЗВИТИЕ",
-courseTitle:"Курсы и сертификаты",
-course1:"Базовый курс лапароскопической хирургии",
-course1desc:"2015 г. · Клермон-Ферран, Франция",
-course2desc:"2018 г. · Дубай, Объединённые Арабские Эмираты",
-contactEyebrow:"КОНТАКТЫ",
-contactTitle:"Связаться",
-contactText:"Для записи на приём или получения дополнительной информации воспользуйтесь указанными ниже контактами.",
-phoneLabel:"ТЕЛЕФОН",
-appointmentTitle:"Запись на приём",
-appointmentText:"Перейдите к онлайн-записи, чтобы забронировать время визита.",
-footerSpecialty:"Гинеколог · Урогинеколог",
-rights:"Все права защищены."
+navAbout:"О нас",
+navServices:"Услуги",
+navProcess:"Процесс",
+navPortfolio:"Проекты",
+navContact:"Связаться с нами ↗",
+eyebrow:"ДОБРО ПОЖАЛОВАТЬ В AM PROJECT",
+heroTitle:'Ваша идея —<br>наше <span>творчество.</span>',
+heroText:"Мы создаём современные, красивые и функциональные сайты, которые отражают индивидуальность вашего бренда и выделяют его в цифровом пространстве.",
+heroButton:"Наши услуги",
+aboutLabel:"01 — О НАС",
+aboutTitle:"Мы создаём больше, чем просто сайты.",
+aboutText:"AM PROJECT — это творческая цифровая студия, где каждая идея превращается в уникальное онлайн-пространство. Наша цель — объединить элегантный дизайн, удобство использования и современные технологии.",
+aboutSecond:"Каждый проект для нас — это новая история. Мы уделяем внимание деталям, гармонии цветов и впечатлению, которое сайт оставляет у посетителей.",
+servicesLabel:"02 — ЧТО МЫ ДЕЛАЕМ",
+servicesTitle:"Наши услуги",
+servicesText:"Цифровые решения, созданные для воплощения ваших идей.",
+service1Title:"Создание сайтов",
+service1Text:"Современные сайты с индивидуальным дизайном для вашего бизнеса или личного проекта.",
+service2Title:"Интернет-магазины",
+service2Text:"Красивые и удобные онлайн-магазины для презентации и продажи товаров.",
+service3Title:"Персональные сайты",
+service3Text:"Личные страницы, профессиональные портфолио и сайты для представления услуг.",
+service4Title:"Веб-дизайн",
+service4Text:"Гармоничное сочетание цветов, шрифтов и структуры.",
+service5Title:"Обновление сайтов",
+service5Text:"Улучшение дизайна, структуры и внешнего вида существующих сайтов.",
+service6Title:"Анимации",
+service6Text:"Плавные движения, интерактивные элементы и современные визуальные эффекты.",
+processLabel:"03 — НАШ ПРОЦЕСС",
+processTitle:"От идеи до реализации",
+processText:"Каждый проект проходит продуманный и организованный творческий путь.",
+step1Title:"Идея",
+step1Text:"Знакомимся с вашими целями и пожеланиями.",
+step2Title:"Дизайн",
+step2Text:"Разрабатываем индивидуальный стиль и структуру сайта.",
+step3Title:"Создание",
+step3Text:"Создаём и программируем ваш сайт.",
+step4Title:"Запуск",
+step4Text:"Подготавливаем сайт к публикации и использованию.",
+portfolioLabel:"04 — НАШИ ПРОЕКТЫ",
+portfolioTitle:"Наш творческий мир",
+portfolioText:"Каждый проект — результат индивидуального подхода и творческой работы.",
+portfolio1:"Современные сайты и индивидуальные проекты",
+portfolio2:"Решения для электронной коммерции",
+portfolio3:"Цифровое представление личных брендов",
+portfolio4:"Элегантный и современный дизайн",
+contactLabel:"05 — СОЗДАДИМ ВМЕСТЕ",
+contactTitle:"У вас есть идея?<br>Давайте воплотим её в жизнь.",
+contactText:"Ваш следующий проект может начаться прямо здесь. Свяжитесь с нами, и вместе мы создадим нечто особенное.",
+contactButton:"Начать сотрудничество",
+instagramTitle:"Следите за нашим творческим путём",
+instagramText:"Идеи превращаются в красивые цифровые проекты. Откройте для себя наш творческий мир.",
+footerText:"Цифровое творчество. Продуманный дизайн."
 },
 
 en: {
-navAbout:"About",
-navExperience:"Experience",
-navEducation:"Education",
-navCourses:"Courses",
-navGallery:"Gallery",
-navContact:"Contact",
-eyebrow:"Professional Medical Profile",
-name:'Zaruhi <span>Grigoryan</span>',
-specialty:"Gynecologist, Urogynecologist",
-position:"Head of Urogynecology Service",
-booking:"Book an Appointment",
-more:"Discover More",
-caption:"Professional Care",
-aboutEyebrow:"ABOUT",
-aboutTitle:"Zaruhi Grigoryan",
-aboutSubtitle:"Professional Experience and Dedicated Care",
-aboutText:"Zaruhi Grigoryan is a gynecologist and urogynecologist. She serves as Head of the Urogynecology Service at Wigmore Women’s and Children’s Hospital and also works as a gynecologist at Wigmore Clinic. Her professional background includes years of experience in medical institutions and continuous professional development.",
-specialtyEyebrow:"SPECIALIZATION",
-specialtyTitle:"Professional Fields",
-gynecology:"Gynecology",
-gynecologyText:"A medical specialty focused on women's health and gynecological care.",
-uro:"Urogynecology",
-uroText:"A medical specialty focused on women's pelvic floor and urinary health.",
-galleryEyebrow:"PHOTO GALLERY",
-galleryTitle:"Photo Gallery",
-gallerySubtitle:"Professional Activities and Moments",
-expEyebrow:"PROFESSIONAL JOURNEY",
-expTitle:"Professional Experience",
-present:"Present",
-job1:"Wigmore Women’s and Children’s Hospital",
-job1desc:"Head of Urogynecology Service, Urogynecologist",
-job2:"Wigmore Clinic",
-job2desc:"Gynecologist",
-job3:"Armenian-American Health Center",
-job3desc:"Obstetrician-Gynecologist",
-job4:"Armenia Republican Medical Center",
-job4desc:"Assistant to an Obstetrician-Gynecologist",
-eduEyebrow:"PROFESSIONAL EDUCATION",
-eduTitle:"Education",
-edu1:"Obstetrics and Gynecology",
-edu1desc:"Research Center for Maternal and Child Health Protection. Residency in the Department of Obstetrics and Gynecology.",
-edu2:"Medical Education",
-edu2desc:"Yerevan State Medical University, Department of General Medicine, Medical Doctor.",
-courseEyebrow:"CONTINUOUS DEVELOPMENT",
-courseTitle:"Courses and Certificates",
-course1:"Basic Course in Laparoscopic Surgery",
-course1desc:"2015 · Clermont-Ferrand, France",
-course2desc:"2018 · Dubai, United Arab Emirates",
-contactEyebrow:"CONTACT",
-contactTitle:"Get in Touch",
-contactText:"For appointments or additional information, please use the contact details below.",
-phoneLabel:"PHONE",
-appointmentTitle:"Book an Appointment",
-appointmentText:"Use the online booking service to schedule your visit.",
-footerSpecialty:"Gynecologist · Urogynecologist",
-rights:"All rights reserved."
+navAbout:"About Us",
+navServices:"Services",
+navProcess:"Our Process",
+navPortfolio:"Projects",
+navContact:"Contact Us ↗",
+eyebrow:"WELCOME TO AM PROJECT",
+heroTitle:'Your idea,<br>our <span>creation.</span>',
+heroText:"We create modern, beautiful and functional websites that reflect your brand identity and make it stand out in the digital world.",
+heroButton:"Explore Our Services",
+aboutLabel:"01 — ABOUT US",
+aboutTitle:"We create more than just websites.",
+aboutText:"AM PROJECT is a creative digital studio where every idea becomes a unique online presence. Our goal is to combine elegant design, user-friendly experiences and modern technologies.",
+aboutSecond:"Every project is a new story for us. We pay attention to details, color harmony and the experience a website creates for its visitors.",
+servicesLabel:"02 — WHAT WE DO",
+servicesTitle:"Our Services",
+servicesText:"Digital solutions designed to bring your ideas to life.",
+service1Title:"Website Creation",
+service1Text:"Modern websites with unique designs for your business or personal project.",
+service2Title:"Online Stores",
+service2Text:"Beautiful and user-friendly online stores for presenting and selling products.",
+service3Title:"Personal Websites",
+service3Text:"Personal pages, professional portfolios and service presentation websites.",
+service4Title:"Web Design",
+service4Text:"A harmonious combination of colors, typography and structure.",
+service5Title:"Website Improvement",
+service5Text:"Improving the design, structure and appearance of existing websites.",
+service6Title:"Animations",
+service6Text:"Subtle motion, interactive elements and modern visual effects.",
+processLabel:"03 — OUR PROCESS",
+processTitle:"From Idea to Reality",
+processText:"Every project follows a thoughtful and organized creative journey.",
+step1Title:"Discovery",
+step1Text:"We learn about your goals, ideas and expectations.",
+step2Title:"Design",
+step2Text:"We develop the unique style and structure of your website.",
+step3Title:"Creation",
+step3Text:"We build and develop your website.",
+step4Title:"Launch",
+step4Text:"We prepare your website for publication and use.",
+portfolioLabel:"04 — OUR PROJECTS",
+portfolioTitle:"Our Creative World",
+portfolioText:"Every project is the result of an individual approach and creative work.",
+portfolio1:"Modern websites and unique projects",
+portfolio2:"E-commerce solutions",
+portfolio3:"Digital presentation of personal brands",
+portfolio4:"Elegant and modern design",
+contactLabel:"05 — LET'S CREATE TOGETHER",
+contactTitle:"Have an idea?<br>Let's bring it to life.",
+contactText:"Your next project can start right here. Get in touch with us and let's create something special together.",
+contactButton:"Start a Collaboration",
+instagramTitle:"Follow Our Creative Journey",
+instagramText:"Ideas become beautiful digital experiences. Discover more of our creative world.",
+footerText:"Digital creativity. Thoughtful design."
 }
+
 };
 
-function changeLanguage(lang) {
-  const data=translations[lang];
-  if(!data)return;
+/* LANGUAGE SWITCHER */
+
+function setLanguage(lang){
+
+  if(!translations[lang]) return;
 
   document.documentElement.lang=lang;
 
   document.querySelectorAll("[data-i18n]").forEach(element=>{
     const key=element.dataset.i18n;
-    if(data[key]!==undefined) {
-      element.innerHTML=data[key];
+
+    if(translations[lang][key]){
+      element.innerHTML=translations[lang][key];
     }
   });
 
-  document.querySelectorAll(".language").forEach(button=>{
+  document.querySelectorAll("[data-lang]").forEach(button=>{
     button.classList.toggle("active",button.dataset.lang===lang);
   });
+
+  try{
+    localStorage.setItem("amproject-language",lang);
+  }catch(e){}
 }
 
-document.querySelectorAll(".language").forEach(button=>{
+document.querySelectorAll("[data-lang]").forEach(button=>{
   button.addEventListener("click",()=>{
-    changeLanguage(button.dataset.lang);
+    setLanguage(button.dataset.lang);
   });
 });
 
-// Gallery lightbox
-const lightbox=document.getElementById("photoLightbox");
-const largePhoto=document.getElementById("largePhoto");
+/* RESTORE LANGUAGE */
 
-document.querySelectorAll(".gallery-item img").forEach(img=>{
-  img.addEventListener("click",()=>{
-    largePhoto.src=img.src;
-    lightbox.style.display="flex";
-    document.body.style.overflow="hidden";
-  });
-});
+let savedLanguage="hy";
 
-function closePhoto() {
-  lightbox.style.display="none";
-  largePhoto.src="";
-  document.body.style.overflow="";
-}
+try{
+  savedLanguage=localStorage.getItem("amproject-language")||"hy";
+}catch(e){}
 
-lightbox.addEventListener("click",closePhoto);
-largePhoto.addEventListener("click",event=>event.stopPropagation());
-document.querySelector(".close").addEventListener("click",closePhoto);
+setLanguage(savedLanguage);
 
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape")closePhoto();
-});
+/* SCROLL ANIMATIONS */
 
-// Reveal animation
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
-    if(entry.isIntersecting) {
+    if(entry.isIntersecting){
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     }
   });
 },{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".reveal").forEach(element=>{
+  observer.observe(element);
+});
 
-// Current year
-document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
 </body>
